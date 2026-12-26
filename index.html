@@ -395,6 +395,7 @@ footer{text-align:center;color:var(--muted);border-top:1px solid var(--line);pad
     <span data-i18n="priceSom">Цена в сомах</span>
     <input id="newPrice" type="number" min="0" step="0.01">
    </label>
+   <label class="field"><span>Количество на складе</span><input id="newStock" type="number" min="0" step="1" value="0"></label>
    <label class="field">
     <span>Фотографии товара (до 6 штук)</span>
     <input id="newImageFiles" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple onchange="previewProductImages()">
@@ -414,6 +415,18 @@ footer{text-align:center;color:var(--muted);border-top:1px solid var(--line);pad
   </div>
  </div>
 
+ <div class="panel" id="categoryManagementPanel">
+  <h2>Управление категориями</h2>
+  <div class="row"><input id="categoryNameInput" placeholder="Название новой категории"><button class="btn primary" onclick="addCategory()">Добавить категорию</button></div>
+  <div id="adminCategoriesList"></div>
+ </div>
+ <div class="panel" id="userManagementPanel">
+  <h2>Пользователи и блокировки</h2>
+  <p class="notice">Блокировка в этой панели требует таблицу user_blocks и соответствующие политики Supabase. Для полной защиты оформления заказов проверка блокировки должна выполняться на сервере/RPC.</p>
+  <div class="row"><input id="blockUserIdInput" placeholder="UUID пользователя из Supabase Auth"><button class="btn danger" onclick="createUserBlock()">Заблокировать по UUID</button></div>
+  <button class="btn" onclick="loadAdminUsers()">Обновить список блокировок</button>
+  <div id="adminUsersList"></div>
+ </div>
  <div class="section-head"><h2 data-i18n="storeProducts">Товары магазина</h2></div>
  <div id="adminProducts"></div>
 </section>
@@ -679,6 +692,8 @@ let selectedCategory="Все",searchText="",registerMode=false;
 let favorites=JSON.parse(localStorage.getItem("ds_favorites")||"[]");
 let cart=JSON.parse(localStorage.getItem("ds_cart")||"[]");
 let adminRequest=0;
+let editProductId=null;
+let editingProductImages=[];
 
 function t(k){return translations[lang]?.[k]||translations.ru[k]||k}
 
@@ -1262,12 +1277,10 @@ async function renderOrders(){
 
 /* ADMIN */
 function renderAdminCategories(){
- const s=document.getElementById("newCategory");
- if(!s)return;
-
- s.innerHTML=categories.map(c=>
-  `<option value="${esc(c.id)}">${esc(c.name)}</option>`
- ).join("")||`<option value="">${t("noCategories")}</option>`;
+ const select=document.getElementById("newCategory");
+ if(select)select.innerHTML=categories.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("")||`<option value="">${t("noCategories")}</option>`;
+ const list=document.getElementById("adminCategoriesList");
+ if(list)list.innerHTML=categories.map(c=>`<div class="item-row"><div class="grow"><b>${esc(c.name)}</b></div><button class="btn" onclick="renameCategory('${esc(c.id)}')">Переименовать</button><button class="btn danger" onclick="deleteCategory('${esc(c.id)}')">Удалить</button></div>`).join("")||'<div class="empty">Категорий пока нет</div>';
 }
 
 async function renderAdmin(){
@@ -1297,14 +1310,19 @@ async function renderAdmin(){
     <div class="grow">
      <b>${esc(p.name)}</b>
      <p class="price">${money(p.price)}</p>
-     <small>${esc(productCategoryName(p))}</small>
+     <small>${esc(productCategoryName(p))} · ${p.is_active===false?"Скрыт":"Активен"}</small>
      <small>Остаток: ${Number(p.stock||0)}</small>
+     ${p.ad_until&&new Date(p.ad_until)>new Date()?`<small class="status">Продвигается до ${new Date(p.ad_until).toLocaleDateString()}</small>`:""}
     </div>
+    <button class="btn" onclick="editProduct('${esc(p.id)}')">Изменить</button>
+    <button class="btn" onclick="promoteProduct('${esc(p.id)}')">Реклама</button>
     <button class="btn danger" onclick="deleteProduct('${esc(p.id)}')">${t("delete")}</button>
    </div>`;
  }).join(""):`<div class="empty">${t("noProductsYet")}</div>`;
 
  await renderAdminOrders();
+ renderAdminCategories();
+ await loadAdminUsers();
 }
 
 async function renderAdminOrders(){
@@ -1405,54 +1423,133 @@ async function changeOrderStatus(id,status){
  await renderAdminOrders();
 }
 
-/* Добавление товара по фактической структуре таблицы products. */
+/* Добавление и редактирование товара. Исходные изображения сохраняются при редактировании. */
 async function addProduct(){
- if(!isAdmin){
-  alert(t("accessDenied"));
-  return;
- }
+ if(!isAdmin){alert(t("accessDenied"));return;}
  const name=document.getElementById("newName").value.trim();
  const category_id=document.getElementById("newCategory").value;
  const price=Number(document.getElementById("newPrice").value);
+ const stock=Math.max(0,Math.floor(Number(document.getElementById("newStock")?.value||0)));
  const image_url=document.getElementById("newImage").value.trim();
  const description=document.getElementById("newDescription").value.trim();
  const msg=document.getElementById("adminMessage");
- if(!name||!category_id||!Number.isFinite(price)||price<=0){
-  msg.textContent=t("emptyName");
-  return;
- }
- if(image_url&&!/^https?:\/\//i.test(image_url)){
-  msg.textContent="Фото должно начинаться с https:// или http://";
-  return;
- }
- if(selectedProductImages.length>6){
-  msg.textContent="Можно загрузить не более 6 фотографий.";
-  return;
- }
+ if(!name||!category_id||!Number.isFinite(price)||price<=0){msg.textContent=t("emptyName");return;}
+ if(image_url&&!/^https?:\/\//i.test(image_url)){msg.textContent="Фото должно начинаться с https:// или http://";return;}
+ if(selectedProductImages.length>6){msg.textContent="Можно загрузить не более 6 новых фотографий.";return;}
  msg.textContent="Загружаю фотографии и сохраняю товар...";
  try{
   const uploadedUrls=await uploadProductImages();
-  const images=[...uploadedUrls];
-  if(image_url)images.push(image_url);
-  const productData={
-   name,category_id,price,images,description,
-   is_active:true,is_featured:false,is_new:true
-  };
-  const {error}=await db.from("products").insert([productData]);
-  if(error)throw error;
-  msg.textContent=t("productAdded");
-  ["newName","newPrice","newImage","newDescription"].forEach(id=>{
-   document.getElementById(id).value="";
-  });
-  document.getElementById("newImageFiles").value="";
-  selectedProductImages=[];
-  document.getElementById("productImagePreview").innerHTML="";
+  let images=[...editingProductImages,...uploadedUrls];
+  if(image_url&&!images.includes(image_url))images.push(image_url);
+  images=images.filter(Boolean).slice(0,6);
+  const productData={name,category_id,price,stock,images,description};
+  let result;
+  if(editProductId)result=await db.from("products").update(productData).eq("id",editProductId);
+  else result=await db.from("products").insert([{...productData,is_active:true,is_featured:false,is_new:true}]);
+  if(result.error)throw result.error;
+  msg.textContent=editProductId?"Изменения товара сохранены":"Товар добавлен!";
+  cancelProductEdit();
   await loadStore();
   await renderAdmin();
- }catch(error){
-  console.error("Add product / image upload:",error);
-  msg.textContent="Не удалось сохранить товар: "+(error.message||error);
- }
+ }catch(error){console.error("Save product:",error);msg.textContent="Не удалось сохранить товар: "+(error.message||error);}
+}
+
+async function editProduct(id){
+ if(!isAdmin)return;
+ const {data,error}=await db.from("products").select("*").eq("id",id).single();
+ if(error||!data){alert(error?.message||"Товар не найден");return;}
+ editProductId=id;
+ editingProductImages=Array.isArray(data.images)?[...data.images]:[];
+ document.getElementById("newName").value=data.name||"";
+ document.getElementById("newCategory").value=data.category_id||"";
+ document.getElementById("newPrice").value=data.price||"";
+ document.getElementById("newStock").value=Number(data.stock||0);
+ document.getElementById("newDescription").value=data.description||"";
+ document.getElementById("newImage").value="";
+ document.getElementById("productImagePreview").innerHTML=editingProductImages.map((url,i)=>`<div class="upload-preview-item"><img src="${esc(url)}"><button type="button" onclick="removeExistingProductImage(${i})">×</button></div>`).join("");
+ const title=document.querySelector('#page-admin [data-i18n="addProduct"]');if(title)title.textContent="Редактирование товара";
+ const save=document.querySelector('#page-admin .form button[onclick="addProduct()"]');if(save)save.textContent="Сохранить изменения";
+ go("/admin");setTimeout(()=>document.getElementById("newName").scrollIntoView({behavior:"smooth",block:"center"}),100);
+}
+
+function removeExistingProductImage(index){
+ editingProductImages.splice(index,1);
+ document.getElementById("productImagePreview").innerHTML=editingProductImages.map((url,i)=>`<div class="upload-preview-item"><img src="${esc(url)}"><button type="button" onclick="removeExistingProductImage(${i})">×</button></div>`).join("");
+}
+
+function cancelProductEdit(){
+ editProductId=null;editingProductImages=[];selectedProductImages=[];
+ ["newName","newPrice","newDescription","newImage"].forEach(id=>{const e=document.getElementById(id);if(e)e.value="";});
+ const stock=document.getElementById("newStock");if(stock)stock.value="0";
+ const files=document.getElementById("newImageFiles");if(files)files.value="";
+ const preview=document.getElementById("productImagePreview");if(preview)preview.innerHTML="";
+ const title=document.querySelector('#page-admin [data-i18n="addProduct"]');if(title)title.textContent=t("addProduct");
+ const save=document.querySelector('#page-admin .form button[onclick="addProduct()"]');if(save)save.textContent=t("add");
+}
+
+async function addCategory(){
+ if(!isAdmin)return alert(t("accessDenied"));
+ const input=document.getElementById("categoryNameInput"),name=input.value.trim();
+ if(!name)return alert("Введите название категории");
+ const {error}=await db.from("categories").insert([{name}]);
+ if(error)return alert("Не удалось добавить категорию: "+error.message);
+ input.value="";await loadStore();renderAdminCategories();
+}
+
+async function renameCategory(id){
+ if(!isAdmin)return;
+ const category=categories.find(c=>String(c.id)===String(id));if(!category)return;
+ const name=prompt("Новое название категории",category.name);if(!name||!name.trim()||name.trim()===category.name)return;
+ const {error}=await db.from("categories").update({name:name.trim()}).eq("id",id);
+ if(error)return alert("Не удалось переименовать категорию: "+error.message);
+ await loadStore();renderAdminCategories();
+}
+
+async function deleteCategory(id){
+ if(!isAdmin)return;
+ const used=products.some(p=>String(p.category_id)===String(id));
+ if(used)return alert("В этой категории есть товары. Сначала перенесите их в другую категорию.");
+ if(!confirm("Удалить категорию?"))return;
+ const {error}=await db.from("categories").delete().eq("id",id);
+ if(error)return alert("Не удалось удалить категорию: "+error.message);
+ await loadStore();renderAdminCategories();
+}
+
+async function promoteProduct(id){
+ if(!isAdmin)return;
+ const raw=prompt("На сколько дней продвинуть товар?", "7");if(raw===null)return;
+ const days=Number(raw);if(!Number.isInteger(days)||days<1||days>365)return alert("Укажите число от 1 до 365");
+ const until=new Date(Date.now()+days*86400000).toISOString();
+ const {error}=await db.from("products").update({is_featured:true,ad_until:until,ad_priority:10}).eq("id",id);
+ if(error)return alert("Для продвижения добавьте поля ad_until и ad_priority в products. Ошибка: "+error.message);
+ alert("Продвижение включено на "+days+" дн.");await loadStore();await renderAdmin();
+}
+
+async function loadAdminUsers(){
+ const box=document.getElementById("adminUsersList");if(!box||!isAdmin)return;
+ const {data,error}=await db.from("user_blocks").select("user_id,is_blocked,reason,updated_at").order("updated_at",{ascending:false});
+ if(error){box.innerHTML='<p class="notice">Таблица user_blocks не найдена или нет доступа. Сначала настройте её и RLS в Supabase.</p>';return;}
+ box.innerHTML=(data||[]).map(u=>`<div class="item-row"><div class="grow"><b>${esc(u.user_id)}</b><small>${esc(u.reason||"")}</small><p class="status">${u.is_blocked?"Заблокирован":"Активен"}</p></div><button class="btn ${u.is_blocked?"primary":"danger"}" onclick="toggleUserBlock('${esc(u.user_id)}',${!u.is_blocked})">${u.is_blocked?"Разблокировать":"Заблокировать"}</button></div>`).join("")||'<div class="empty">Нет записей о блокировках. Для управления пользователями нужна таблица user_blocks с user_id.</div>';
+}
+
+async function toggleUserBlock(userId,blocked){
+ if(!isAdmin)return;
+ const reason=blocked?(prompt("Причина блокировки (необязательно)")||""):"";
+ const {error}=await db.from("user_blocks").upsert({user_id:userId,is_blocked:blocked,reason,updated_at:new Date().toISOString()},{onConflict:"user_id"});
+ if(error)return alert("Не удалось изменить блокировку: "+error.message);
+ await loadAdminUsers();
+}
+
+async function createUserBlock(){
+ if(!isAdmin)return;
+ const input=document.getElementById("blockUserIdInput");
+ const userId=(input.value||"").trim();
+ const uuidPattern=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+ if(!uuidPattern.test(userId))return alert("Введите корректный UUID пользователя из Supabase Auth.");
+ const reason=prompt("Причина блокировки (необязательно)")||"";
+ const {error}=await db.from("user_blocks").upsert({user_id:userId,is_blocked:true,reason,updated_at:new Date().toISOString()},{onConflict:"user_id"});
+ if(error)return alert("Не удалось заблокировать пользователя: "+error.message);
+ input.value="";await loadAdminUsers();
 }
 
 async function deleteProduct(id){
