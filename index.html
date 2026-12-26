@@ -135,6 +135,17 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold)}
  width:100%;max-height:430px;min-height:260px;object-fit:contain;
  background:var(--panel);border-radius:20px
 }
+
+.upload-preview{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.upload-preview-item{position:relative;width:76px;height:76px}
+.upload-preview-item img{width:100%;height:100%;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.upload-preview-item button{position:absolute;top:-6px;right:-6px;width:23px;height:23px;border:0;border-radius:50%;background:#a8424b;color:white;font-weight:bold}
+.detail-gallery{display:flex;flex-direction:column;gap:10px;min-width:0}
+.detail-main-image{width:100%;max-height:430px;min-height:260px;object-fit:contain;background:var(--panel);border-radius:20px}
+.detail-thumbnails{display:flex;gap:8px;flex-wrap:wrap}
+.detail-thumb{width:66px;height:66px;object-fit:cover;border-radius:9px;border:2px solid transparent;cursor:pointer;background:var(--panel)}
+.detail-thumb.active{border-color:var(--gold)}
+
 .detail-info{background:var(--panel);padding:25px;border-radius:20px}
 .detail-info h1{font-size:27px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -385,7 +396,13 @@ footer{text-align:center;color:var(--muted);border-top:1px solid var(--line);pad
     <input id="newPrice" type="number" min="0" step="0.01">
    </label>
    <label class="field">
-    <span data-i18n="photoLink">Ссылка на фотографию</span>
+    <span>Фотографии товара (до 6 штук)</span>
+    <input id="newImageFiles" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple onchange="previewProductImages()">
+    <small class="muted">Можно выбрать до 6 фотографий с телефона.</small>
+    <div id="productImagePreview" class="upload-preview"></div>
+   </label>
+   <label class="field">
+    <span>Или ссылка на фотографию (необязательно)</span>
     <input id="newImage" type="url" placeholder="https://...">
    </label>
    <label class="field">
@@ -445,6 +462,52 @@ footer{text-align:center;color:var(--muted);border-top:1px solid var(--line);pad
 const SUPABASE_URL="https://njpcqlnogyegclfcsxci.supabase.co";
 const SUPABASE_KEY="sb_publishable_pLdY0PtoaL1fDw3ba7WpuQ_DlgJNPWY";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+/* Галерея изображений при добавлении товара */
+let selectedProductImages=[];
+function previewProductImages(){
+ const input=document.getElementById("newImageFiles");
+ const files=Array.from(input.files||[]);
+ if(files.length>6){
+  alert("Можно выбрать не более 6 фотографий.");
+  input.value="";
+  selectedProductImages=[];
+  document.getElementById("productImagePreview").innerHTML="";
+  return;
+ }
+ selectedProductImages=files;
+ const box=document.getElementById("productImagePreview");
+ box.innerHTML=files.map((file,index)=>`<div class="upload-preview-item">
+  <img src="${URL.createObjectURL(file)}" alt="Фото ${index+1}">
+  <button type="button" onclick="removeProductImage(${index})">×</button>
+ </div>`).join("");
+}
+function removeProductImage(index){
+ selectedProductImages.splice(index,1);
+ const transfer=new DataTransfer();
+ selectedProductImages.forEach(file=>transfer.items.add(file));
+ document.getElementById("newImageFiles").files=transfer.files;
+ previewProductImages();
+}
+async function uploadProductImages(){
+ const urls=[];
+ for(let i=0;i<selectedProductImages.length;i++){
+  const file=selectedProductImages[i];
+  const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
+  const path=`${currentUser.id}/${Date.now()}-${i}-${Math.random().toString(36).slice(2)}.${ext}`;
+  const {error}=await db.storage.from("product-images").upload(path,file,{upsert:false,contentType:file.type});
+  if(error)throw error;
+  const {data}=db.storage.from("product-images").getPublicUrl(path);
+  if(data?.publicUrl)urls.push(data.publicUrl);
+ }
+ return urls;
+}
+function setProductGalleryImage(url){
+ const main=document.getElementById("detailMainImage");
+ if(main)main.src=url;
+ document.querySelectorAll(".detail-thumb").forEach(el=>el.classList.toggle("active",el.dataset.image===url));
+}
+
 
 const translations={
 ru:{
@@ -1012,20 +1075,24 @@ async function placeOrder(){
 function renderProduct(id){
  const p=products.find(x=>String(x.id)===String(id));
  const box=document.getElementById("productDetails");
-
  if(!p){
   box.innerHTML=`<div class="empty">${t("notAvailable")}</div>`;
   return;
  }
-
  const fav=favorites.includes(String(p.id));
- const img=productImage(p);
-
+ const images=Array.isArray(p.images)?p.images.filter(Boolean):[];
+ const img=images[0]||"";
+ const gallery=images.length>1?`<div class="detail-thumbnails">
+  ${images.map((url,index)=>`<img class="detail-thumb ${index===0?"active":""}" data-image="${esc(url)}" src="${esc(url)}" alt="Фото ${index+1}" onclick="setProductGalleryImage('${esc(url).replace(/'/g,"&#39;")}')">`).join("")}
+ </div>`:"";
  box.innerHTML=`
   <div class="detail-layout">
-   ${img
-    ?`<img class="detail-image" src="${esc(img)}" alt="${esc(p.name)}" onerror="this.outerHTML='<div class=&quot;detail-image&quot;>🎁</div>'">`
-    :'<div class="detail-image" style="display:grid;place-items:center;font-size:70px">🎁</div>'}
+   <div class="detail-gallery">
+    ${img
+     ?`<img id="detailMainImage" class="detail-main-image" src="${esc(img)}" alt="${esc(p.name)}" onerror="this.outerHTML='<div class=&quot;detail-main-image&quot;>🎁</div>'">`
+     :'<div class="detail-main-image" style="display:grid;place-items:center;font-size:70px">🎁</div>'}
+    ${gallery}
+   </div>
    <div class="detail-info">
     <small>${esc(productCategoryName(p))}</small>
     <h1>${esc(p.name)}</h1>
@@ -1344,53 +1411,48 @@ async function addProduct(){
   alert(t("accessDenied"));
   return;
  }
-
  const name=document.getElementById("newName").value.trim();
  const category_id=document.getElementById("newCategory").value;
  const price=Number(document.getElementById("newPrice").value);
  const image_url=document.getElementById("newImage").value.trim();
  const description=document.getElementById("newDescription").value.trim();
  const msg=document.getElementById("adminMessage");
-
  if(!name||!category_id||!Number.isFinite(price)||price<=0){
   msg.textContent=t("emptyName");
   return;
  }
-
  if(image_url&&!/^https?:\/\//i.test(image_url)){
   msg.textContent="Фото должно начинаться с https:// или http://";
   return;
  }
-
- msg.textContent=t("saveProduct");
-
- const productData={
-  name,
-  category_id,
-  price,
-  images:image_url?[image_url]:[],
-  description,
-  is_active:true,
-  is_featured:false,
-  is_new:true
- };
-
- const {error}=await db.from("products").insert([productData]);
-
- if(error){
-  console.error("Add product:",error);
-  msg.textContent=error.message;
+ if(selectedProductImages.length>6){
+  msg.textContent="Можно загрузить не более 6 фотографий.";
   return;
  }
-
- msg.textContent=t("productAdded");
-
- ["newName","newPrice","newImage","newDescription"].forEach(id=>{
-  document.getElementById(id).value="";
- });
-
- await loadStore();
- await renderAdmin();
+ msg.textContent="Загружаю фотографии и сохраняю товар...";
+ try{
+  const uploadedUrls=await uploadProductImages();
+  const images=[...uploadedUrls];
+  if(image_url)images.push(image_url);
+  const productData={
+   name,category_id,price,images,description,
+   is_active:true,is_featured:false,is_new:true
+  };
+  const {error}=await db.from("products").insert([productData]);
+  if(error)throw error;
+  msg.textContent=t("productAdded");
+  ["newName","newPrice","newImage","newDescription"].forEach(id=>{
+   document.getElementById(id).value="";
+  });
+  document.getElementById("newImageFiles").value="";
+  selectedProductImages=[];
+  document.getElementById("productImagePreview").innerHTML="";
+  await loadStore();
+  await renderAdmin();
+ }catch(error){
+  console.error("Add product / image upload:",error);
+  msg.textContent="Не удалось сохранить товар: "+(error.message||error);
+ }
 }
 
 async function deleteProduct(id){
