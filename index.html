@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101321">
+<title>DORDOI SHOP — Маркетплейс</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root {
+  --bg:#0d101b;
+  --panel:#171c2c;
+  --panel2:#20273a;
+  --text:#f5f6fb;
+  --muted:#929bb0;
+  --blue:#6578ff;
+  --orange:#ff963d;
+  --line:rgba(255,255,255,.08);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+header{position:sticky;top:0;z-index:10;background:rgba(13,16,27,.95);backdrop-filter:blur(15px);border-bottom:1px solid var(--line)}
+.top{max-width:1200px;margin:auto;padding:17px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{font-size:23px;font-weight:900;letter-spacing:1px}
+.logo span{color:var(--orange)}
+.actions{display:flex;gap:9px}
+.btn{border:1px solid var(--line);background:var(--panel2);color:white;padding:11px 14px;border-radius:12px}
+.btn.primary{background:linear-gradient(120deg,#6378ff,#915cff);border:0}
+main{max-width:1200px;margin:auto;padding:22px 20px 100px}
+.hero{background:linear-gradient(115deg,#252e66,#553b88 55%,#a34c79);border-radius:25px;padding:35px 28px;position:relative;overflow:hidden;min-height:220px}
+.hero:after{content:"🛍️";position:absolute;right:35px;top:35px;font-size:100px;opacity:.8}
+.hero h1{font-size:clamp(28px,5vw,45px);max-width:550px;margin:0 0 12px}
+.hero p{color:#e1e3ff;max-width:450px;line-height:1.5}
+.hero .btn{background:white;color:#222;border:0;margin-top:10px}
+.search{margin:23px 0;display:flex;gap:10px}
+.search input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px;color:white;outline:none}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:28px 0 15px}
+.section-title h2{font-size:21px;margin:0}
+.categories{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px}
+.category{white-space:nowrap;background:var(--panel);border:1px solid var(--line);color:white;border-radius:12px;padding:12px 16px}
+.category.active{background:#6578ff;border-color:#6578ff}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.product{background:var(--panel);border:1px solid var(--line);border-radius:17px;overflow:hidden;min-width:0;transition:.2s}
+.product:hover{transform:translateY(-3px);border-color:#6578ff}
+.product-image{height:175px;background:linear-gradient(135deg,#242c43,#343e5a);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:48px;overflow:hidden}
+.product-image img{width:100%;height:100%;object-fit:cover}
+.product-info{padding:13px}
+.product-name{font-weight:600;line-height:1.4;min-height:40px}
+.price{color:#ffad64;font-size:19px;font-weight:800;margin:10px 0}
+.product-info small{color:var(--muted)}
+.product-info button{width:100%;margin-top:12px}
+.empty{padding:35px;text-align:center;color:var(--muted);background:var(--panel);border-radius:15px;grid-column:1/-1}
+footer{border-top:1px solid var(--line);padding:25px;text-align:center;color:var(--muted)}
+.page{display:none}
+.page.active{display:block}
+.back{margin-bottom:20px}
+.detail-image{width:100%;max-height:380px;object-fit:contain;background:var(--panel);border-radius:20px}
+.detail-layout{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.detail-info{background:var(--panel);padding:25px;border-radius:20px}
+.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;z-index:30;padding:15px}
+.modal.show{display:flex}
+.modal-box{width:100%;max-width:420px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px}
+.modal-box input{width:100%;padding:13px;margin:8px 0;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:white}
+.modal-box h2{margin-top:0}
+.modal-box button{width:100%;margin-top:10px}
+.muted{color:var(--muted)}
+.notice{color:#aab5ff;font-size:13px;margin-top:12px;line-height:1.5}
+@media(max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){
+.top{padding:13px}.logo{font-size:19px}.actions .btn{padding:9px;font-size:12px}
+main{padding:15px 13px 80px}.hero{padding:25px 20px;min-height:205px}
+.hero:after{right:15px;top:25px;font-size:65px;opacity:.4}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.product-image{height:145px}.product-info{padding:10px}
+.product-name{font-size:14px}.price{font-size:17px}
+.detail-layout{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="top">
+  <div class="logo">DORDOI <span>SHOP</span></div>
+  <div class="actions">
+   <button class="btn" onclick="showFavorites()">♡ <span id="favCount">0</span></button>
+   <button class="btn" onclick="showCart()">🛒 <span id="cartCount">0</span></button>
+   <button class="btn primary" onclick="openAuth()">Войти</button>
+  </div>
+ </div>
+</header>
+
+<main>
+ <section id="homePage" class="page active">
+  <div class="hero">
+   <h1>Всё нужное — в одном месте!</h1>
+   <p>Покупай товары с Дордоя по выгодным ценам. Новинки, интересные предложения и доставка по Кыргызстану.</p>
+   <button class="btn" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">Перейти в каталог →</button>
+  </div>
+
+  <div class="search">
+   <input id="searchInput" placeholder="🔍 Найти товар..." oninput="renderProducts()">
+  </div>
+
+  <div class="section-title"><h2>Категории</h2></div>
+  <div class="categories" id="categories">
+   <button class="category active" onclick="setCategory('Все')">Все товары</button>
+  </div>
+
+  <div class="section-title" id="catalog"><h2>Популярные товары</h2><small class="muted" id="productCount"></small></div>
+  <div class="grid" id="products"><div class="empty">Загружаем товары...</div></div>
+ </section>
+
+ <section id="productPage" class="page">
+  <button class="btn back" onclick="goHome()">← Назад в каталог</button>
+  <div id="productDetails"></div>
+ </section>
+
+ <section id="cartPage" class="page">
+  <button class="btn back" onclick="goHome()">← Назад</button>
+  <h2>Моя корзина</h2>
+  <div id="cartItems" class="grid"></div>
+ </section>
+
+ <section id="favoritesPage" class="page">
+  <button class="btn back" onclick="goHome()">← Назад</button>
+  <h2>Избранное</h2>
+  <div id="favoriteItems" class="grid"></div>
+ </section>
+
+ <section id="profilePage" class="page">
+  <button class="btn back" onclick="goHome()">← На главную</button>
+  <h2>Мой профиль</h2>
+  <div class="detail-info" id="profileInfo"></div>
+ </section>
+</main>
+
+<footer>
+ <div class="logo">DORDOI <span>SHOP</span></div>
+ <p>Покупай на Дордое. Продавай выгодно.</p>
+ <p>Доставка по всему Кыргызстану</p>
+ <small>© 2026 DORDOI SHOP</small>
+</footer>
+
+<div class="modal" id="authModal">
+ <div class="modal-box">
+  <button class="btn" style="float:right;width:auto;margin:0" onclick="closeAuth()">✕</button>
+  <h2 id="authTitle">Вход</h2>
+  <input id="authEmail" type="email" placeholder="Электронная почта">
+  <input id="authPassword" type="password" placeholder="Пароль">
+  <button class="btn primary" onclick="authenticate()" id="authButton">Войти</button>
+  <button class="btn" onclick="toggleAuth()" id="authToggle">Создать аккаунт</button>
+  <p class="notice" id="authMessage">После регистрации может потребоваться подтверждение почты.</p>
+ </div>
+</div>
+
+<script>
+const SUPABASE_URL = "https://njpcqlnogyegclfcsxci.supabase.co";
+const SUPABASE_KEY = "sb_publishable_pLdY0PtoaL1fDw3ba7WpuQ_DlgJNPWY";
+
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+let products=[];
+let categories=[];
+let selectedCategory="Все";
+let favorites=JSON.parse(localStorage.getItem("ds_favorites")||"[]");
+let cart=JSON.parse(localStorage.getItem("ds_cart")||"[]");
+let isRegister=false;
+let currentUser=null;
+
+function saveLocal(){
+ localStorage.setItem("ds_favorites",JSON.stringify(favorites));
+ localStorage.setItem("ds_cart",JSON.stringify(cart));
+ updateCounts();
+}
+function updateCounts(){
+ document.getElementById("favCount").textContent=favorites.length;
+ document.getElementById("cartCount").textContent=cart.length;
+}
+function money(value){
+ return Number(value||0).toLocaleString("ru-RU")+" сом";
+}
+function imageHTML(p){
+ return p.image_url
+ ? `<img src="${escapeHTML(p.image_url)}" alt="${escapeHTML(p.name)}">`
+ : "🛍️";
+}
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+async function loadStore(){
+ const [p,c]=await Promise.all([
+  db.from("products").select("*").eq("is_active",true).order("created_at",{ascending:false}),
+  db.from("categories").select("*").order("name")
+ ]);
+ if(p.error) console.error(p.error);
+ if(c.error) console.error(c.error);
+ products=p.data||[];
+ categories=c.data||[];
+ renderCategories();
+ renderProducts();
+}
+function renderCategories(){
+ const box=document.getElementById("categories");
+ box.innerHTML=`<button class="category ${selectedCategory==="Все"?"active":""}" onclick="setCategory('Все')">Все товары</button>`;
+ categories.forEach(c=>{
+  box.innerHTML+=`<button class="category ${selectedCategory===c.name?"active":""}" onclick="setCategory('${escapeHTML(c.name).replace(/'/g,"\\'")}')">${escapeHTML(c.name)}</button>`;
+ });
+}
+function setCategory(name){selectedCategory=name;renderCategories();renderProducts();}
+function renderProducts(){
+ const q=document.getElementById("searchInput").value.toLowerCase();
+ const list=products.filter(p=>(selectedCategory==="Все"||p.category===selectedCategory)&&(`${p.name} ${p.description||""}`).toLowerCase().includes(q));
+ document.getElementById("productCount").textContent=list.length+" товаров";
+ document.getElementById("products").innerHTML=list.length?list.map(p=>`
+ <article class="product">
+  <div class="product-image" onclick="openProduct('${p.id}')">${imageHTML(p)}</div>
+  <div class="product-info">
+   <div class="product-name" onclick="openProduct('${p.id}')">${escapeHTML(p.name)}</div>
+   <div class="price">${money(p.price)}</div>
+   <small>${escapeHTML(p.category||"Товары")}</small>
+   <button class="btn primary" onclick="addCart('${p.id}')">В корзину</button>
+   <button class="btn" onclick="toggleFavorite('${p.id}')">♡ В избранное</button>
+  </div>
+ </article>`).join(""):`<div class="empty">Пока товаров нет. Скоро здесь появятся новинки!</div>`;
+}
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ window.scrollTo(0,0);
+}
+function goHome(){showPage("homePage");}
+function openProduct(id){
+ const p=products.find(x=>String(x.id)===String(id));
+ if(!p)return;
+ document.getElementById("productDetails").innerHTML=`
+ <div class="detail-layout">
+  <img class="detail-image" src="${escapeHTML(p.image_url||"")}" onerror="this.style.display='none'">
+  <div class="detail-info">
+   <small class="muted">${escapeHTML(p.category||"Товар")}</small>
+   <h1>${escapeHTML(p.name)}</h1>
+   <h2 class="price">${money(p.price)}</h2>
+   <p>${escapeHTML(p.description||"Описание товара пока не добавлено.")}</p>
+   <p class="muted">Доставка по Кыргызстану</p>
+   <button class="btn primary" onclick="addCart('${p.id}')">Добавить в корзину</button>
+   <button class="btn" onclick="toggleFavorite('${p.id}')">♡ В избранное</button>
+  </div>
+ </div>`;
+ showPage("productPage");
+ history.pushState({page:"product",id},"","#product-"+id);
+}
+function addCart(id){
+ const p=products.find(x=>String(x.id)===String(id));
+ if(!p)return;
+ const item=cart.find(x=>String(x.id)===String(id));
+ if(item)item.quantity++;
+ else cart.push({id:p.id,quantity:1});
+ saveLocal();
+ alert("Товар добавлен в корзину!");
+}
+function toggleFavorite(id){
+ id=String(id);
+ favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
+ saveLocal();
+ renderProducts();
+}
+function showCart(){
+ const box=document.getElementById("cartItems");
+ box.innerHTML=cart.map(item=>{
+  const p=products.find(x=>String(x.id)===String(item.id));
+  if(!p)return "";
+  return `<div class="product"><div class="product-info"><b>${escapeHTML(p.name)}</b><p class="price">${money(p.price)}</p><p>Количество: ${item.quantity}</p><button class="btn" onclick="removeCart('${p.id}')">Удалить</button></div></div>`;
+ }).join("")||`<div class="empty">Корзина пока пуста.</div>`;
+ showPage("cartPage");
+}
+function removeCart(id){cart=cart.filter(x=>String(x.id)!==String(id));saveLocal();showCart();}
+function showFavorites(){
+ document.getElementById("favoriteItems").innerHTML=products.filter(p=>favorites.includes(String(p.id))).map(p=>`
+ <div class="product"><div class="product-image">${imageHTML(p)}</div><div class="product-info"><b>${escapeHTML(p.name)}</b><div class="price">${money(p.price)}</div><button class="btn primary" onclick="addCart('${p.id}')">В корзину</button></div></div>
+ `).join("")||`<div class="empty">В избранном пока ничего нет.</div>`;
+ showPage("favoritesPage");
+}
+function openAuth(){document.getElementById("authModal").classList.add("show");}
+function closeAuth(){document.getElementById("authModal").classList.remove("show");}
+function toggleAuth(){
+ isRegister=!isRegister;
+ document.getElementById("authTitle").textContent=isRegister?"Регистрация":"Вход";
+ document.getElementById("authButton").textContent=isRegister?"Зарегистрироваться":"Войти";
+ document.getElementById("authToggle").textContent=isRegister?"У меня уже есть аккаунт":"Создать аккаунт";
+}
+async function authenticate(){
+ const email=document.getElementById("authEmail").value.trim();
+ const password=document.getElementById("authPassword").value;
+ const msg=document.getElementById("authMessage");
+ if(!email||!password){msg.textContent="Заполни email и пароль.";return;}
+ msg.textContent="Подождите...";
+ const result=isRegister
+ ?await db.auth.signUp({email,password})
+ :await db.auth.signInWithPassword({email,password});
+ if(result.error){msg.textContent=result.error.message;return;}
+ if(isRegister&&!result.data.session){
+  msg.textContent="Регистрация прошла. Проверь почту для подтверждения.";
+  return;
+ }
+ currentUser=result.data.user;
+ closeAuth();
+ updateProfile();
+ alert("Вы успешно вошли!");
+}
+function updateProfile(){
+ if(!currentUser)return;
+ document.getElementById("profileInfo").innerHTML=`
+ <h3>Мой аккаунт</h3><p>${escapeHTML(currentUser.email)}</p>
+ <button class="btn primary" onclick="showOrders()">Мои заказы</button>
+ <button class="btn" onclick="logout()">Выйти</button>`;
+}
+async function logout(){
+ await db.auth.signOut();currentUser=null;goHome();alert("Вы вышли из аккаунта.");
+}
+async function showOrders(){
+ if(!currentUser){openAuth();return;}
+ alert("Раздел заказов подключим на следующем этапе.");
+}
+async function initAuth(){
+ const {data}=await db.auth.getSession();
+ currentUser=data.session?.user||null;
+ if(currentUser)updateProfile();
+}
+initAuth();
+loadStore();
+updateCounts();
+</script>
+</body>
+</html>
