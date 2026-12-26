@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -17,143 +18,347 @@ body.light{
  --gold:#9a6d1d;--green:#267653;--red:#bd4852;--line:#17241f20;
  --header:#ffffffed;--card:#fff;--shadow:#4c5b5018;
 }
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(circle at 15% 0%,#173c35 0,transparent 30%),var(--bg);color:var(--text);font-family:Arial,sans-serif;overflow-x:hidden;transition:background .2s,color .2s}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:radial-gradient(circle at 15% 0%,#173c35 0,transparent 30%),var(--bg);
+ color:var(--text);font-family:Arial,sans-serif;overflow-x:hidden;transition:background .2s,color .2s
+}
 body.light{background:radial-gradient(circle at 15% 0%,#e4eee2 0,transparent 32%),var(--bg)}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.28;background-image:radial-gradient(2px 2px at 20px 30px,#fff 99%,transparent),radial-gradient(2px 2px at 90px 80px,#fff 99%,transparent),radial-gradient(1.5px 1.5px at 150px 130px,#fff 99%,transparent);background-size:260px 170px;animation:snow 12s linear infinite}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.28;
+ background-image:radial-gradient(2px 2px at 20px 30px,#fff 99%,transparent),radial-gradient(2px 2px at 90px 80px,#fff 99%,transparent),radial-gradient(1.5px 1.5px at 150px 130px,#fff 99%,transparent);
+ background-size:260px 170px;animation:snow 12s linear infinite
+}
 body.light:before{opacity:.10}
 @keyframes snow{to{background-position:0 500px}}
-button,input,textarea,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}
-header{position:sticky;top:0;z-index:20;background:var(--header);border-bottom:1px solid #d7bd6b55;backdrop-filter:blur(15px)}
-.top{max-width:1200px;margin:auto;padding:11px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.logo{font-size:21px;font-weight:900;letter-spacing:1px;white-space:nowrap}.logo span{color:var(--gold)}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+header{
+ position:sticky;top:0;z-index:20;background:var(--header);
+ border-bottom:1px solid #d7bd6b55;backdrop-filter:blur(15px)
+}
+.top{
+ max-width:1200px;margin:auto;padding:11px 18px;display:flex;
+ align-items:center;justify-content:space-between;gap:12px
+}
+.logo{font-size:21px;font-weight:900;letter-spacing:1px;white-space:nowrap}
+.logo span{color:var(--gold)}
 .top-actions{display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
-.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 13px;border-radius:12px;transition:.18s}
-.btn:hover{border-color:var(--gold);transform:translateY(-1px)}.btn.primary{background:linear-gradient(120deg,#17634d,#b08a42);border:0;color:white;font-weight:700}
-.btn.danger{background:#7d303b;color:white}.btn:disabled{opacity:.5;cursor:not-allowed}
-.settings{display:flex;align-items:center;gap:7px;padding:4px;border:1px solid #d7bd6b70;border-radius:16px;background:linear-gradient(135deg,#173b32,#24353a);box-shadow:0 4px 16px #0002}
+.btn{
+ border:1px solid var(--line);background:var(--panel2);color:var(--text);
+ padding:10px 13px;border-radius:12px;transition:.18s
+}
+.btn:hover{border-color:var(--gold);transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(120deg,#17634d,#b08a42);border:0;color:white;font-weight:700}
+.btn.danger{background:#7d303b;color:white}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.settings{
+ display:flex;align-items:center;gap:7px;padding:4px;border:1px solid #d7bd6b70;
+ border-radius:16px;background:linear-gradient(135deg,#173b32,#24353a);box-shadow:0 4px 16px #0002
+}
 body.light .settings{background:linear-gradient(135deg,#fff8df,#e8efe8)}
 .lang-switch{display:flex;gap:3px}
-.lang-switch button,.theme-switch{border:0;background:transparent;color:#eadba9;border-radius:10px;padding:8px 9px;font-size:12px;font-weight:800;transition:.2s}
+.lang-switch button,.theme-switch{
+ border:0;background:transparent;color:#eadba9;border-radius:10px;
+ padding:8px 9px;font-size:12px;font-weight:800;transition:.2s
+}
 body.light .lang-switch button,body.light .theme-switch{color:#58685d}
-.lang-switch button.active,.theme-switch.active{background:linear-gradient(135deg,#f0d891,#b88a3d);color:#1b2a22;box-shadow:0 2px 8px #0003}
+.lang-switch button.active,.theme-switch.active{
+ background:linear-gradient(135deg,#f0d891,#b88a3d);color:#1b2a22;box-shadow:0 2px 8px #0003
+}
 .theme-switch{font-size:17px;min-width:38px}
 main{max-width:1200px;margin:auto;padding:24px 20px 110px;min-height:75vh}
-.page{display:none}.page.active{display:block}
-.holiday-strip{text-align:center;color:#f2d991;font-size:12px;padding:9px;background:#10251f;border-bottom:1px solid #d7bd6b30}
+.page{display:none}
+.page.active{display:block}
+.holiday-strip{
+ text-align:center;color:#f2d991;font-size:12px;padding:9px;background:#10251f;
+ border-bottom:1px solid #d7bd6b30
+}
 body.light .holiday-strip{background:#e7efe4;color:#76551b}
-.hero{background:linear-gradient(115deg,#123c31,#185b48 52%,#7a343e);border:1px solid #e8c87966;border-radius:24px;padding:35px 28px;min-height:235px;position:relative;overflow:hidden;box-shadow:0 15px 45px #0003}
-.hero:after{content:"🎄";position:absolute;right:45px;top:35px;font-size:100px;filter:drop-shadow(0 8px 12px #0004)}
-.hero:before{content:"✦ ❄ ✧ ❄ ✦";position:absolute;right:20px;bottom:18px;color:#f5df9c;letter-spacing:7px}
+.hero{
+ background:linear-gradient(115deg,#123c31,#185b48 52%,#7a343e);
+ border:1px solid #e8c87966;border-radius:24px;padding:35px 28px;
+ min-height:235px;position:relative;overflow:hidden;box-shadow:0 15px 45px #0003
+}
+.hero:after{
+ content:"🎄";position:absolute;right:45px;top:35px;font-size:100px;
+ filter:drop-shadow(0 8px 12px #0004)
+}
+.hero:before{
+ content:"✦ ❄ ✧ ❄ ✦";position:absolute;right:20px;bottom:18px;
+ color:#f5df9c;letter-spacing:7px
+}
 .hero h1{font-size:clamp(27px,5vw,44px);max-width:550px;margin:0 0 12px;color:#fff}
-.hero p{color:#e4f1e9;max-width:460px;line-height:1.6}.hero .btn{background:#e8c879;color:#17231d;border:0;margin-top:10px;font-weight:bold}
-.section-head{display:flex;justify-content:space-between;align-items:center;margin:27px 0 15px}.section-head h2{font-size:21px;margin:0}
+.hero p{color:#e4f1e9;max-width:460px;line-height:1.6}
+.hero .btn{background:#e8c879;color:#17231d;border:0;margin-top:10px;font-weight:bold}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:27px 0 15px}
+.section-head h2{font-size:21px;margin:0}
 .search{margin:20px 0}
-input,textarea,select{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px;color:var(--text);outline:none}
-textarea{min-height:90px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:var(--gold)}
+input,textarea,select{
+ width:100%;background:var(--panel);border:1px solid var(--line);
+ border-radius:12px;padding:13px;color:var(--text);outline:none
+}
+textarea{min-height:90px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:var(--gold)}
 .categories{display:flex;gap:9px;overflow-x:auto;padding-bottom:8px}
-.category{white-space:nowrap;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:11px 15px}
+.category{
+ white-space:nowrap;background:var(--panel);border:1px solid var(--line);
+ color:var(--text);border-radius:12px;padding:11px 15px
+}
 .category.active{background:#17634d;color:white;border-color:var(--gold)}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
-.product{background:var(--card);border:1px solid #d7bd6b30;border-radius:17px;overflow:hidden;min-width:0;box-shadow:0 8px 25px var(--shadow)}
-.product-image{height:175px;background:var(--panel2);display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:45px;cursor:pointer}
+.product{
+ background:var(--card);border:1px solid #d7bd6b30;border-radius:17px;
+ overflow:hidden;min-width:0;box-shadow:0 8px 25px var(--shadow)
+}
+.product-image{
+ height:175px;background:var(--panel2);display:flex;align-items:center;
+ justify-content:center;overflow:hidden;font-size:45px;cursor:pointer
+}
 .product-image img{width:100%;height:100%;object-fit:cover}
-.product-info{padding:13px}.product-name{font-weight:700;line-height:1.4;min-height:40px;cursor:pointer}
-.price{color:var(--gold);font-size:19px;font-weight:800;margin:10px 0}.muted,small{color:var(--muted)}
+.product-info{padding:13px}
+.product-name{font-weight:700;line-height:1.4;min-height:40px;cursor:pointer}
+.price{color:var(--gold);font-size:19px;font-weight:800;margin:10px 0}
+.muted,small{color:var(--muted)}
 .product-info .btn{width:100%;margin-top:8px}
-.empty{grid-column:1/-1;padding:35px;text-align:center;color:var(--muted);background:var(--panel);border-radius:15px}
+.empty{
+ grid-column:1/-1;padding:35px;text-align:center;color:var(--muted);
+ background:var(--panel);border-radius:15px
+}
 .panel{background:var(--panel);border:1px solid var(--line);padding:20px;border-radius:18px;margin:15px 0}
-.form{display:grid;gap:12px;max-width:560px}.form label,.field{display:grid;gap:7px;color:var(--muted);font-size:14px}
+.form{display:grid;gap:12px;max-width:560px}
+.form label,.field{display:grid;gap:7px;color:var(--muted);font-size:14px}
 .detail-layout{display:grid;grid-template-columns:1fr 1fr;gap:25px}
-.detail-image{width:100%;max-height:430px;min-height:260px;object-fit:contain;background:var(--panel);border-radius:20px}
+.detail-image{
+ width:100%;max-height:430px;min-height:260px;object-fit:contain;
+ background:var(--panel);border-radius:20px
+}
 .detail-info{background:var(--panel);padding:25px;border-radius:20px}
-.detail-info h1{font-size:27px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1;min-width:0}
-.item-row{display:flex;gap:14px;align-items:center;background:var(--panel);padding:12px;border-radius:14px;margin:10px 0}
-.item-row img{width:75px;height:75px;object-fit:cover;border-radius:10px}.item-row .grow{flex:1;min-width:0}.item-row button{flex:0 0 auto}
-.notice{color:var(--gold);font-size:13px;line-height:1.5}.status{display:inline-block;padding:5px 9px;border-radius:8px;background:#214b3c;color:#f0d88e;font-size:12px}
+.detail-info h1{font-size:27px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1;min-width:0}
+.item-row{
+ display:flex;gap:14px;align-items:center;background:var(--panel);
+ padding:12px;border-radius:14px;margin:10px 0
+}
+.item-row img{width:75px;height:75px;object-fit:cover;border-radius:10px}
+.item-row .grow{flex:1;min-width:0}
+.item-row button{flex:0 0 auto}
+.notice{color:var(--gold);font-size:13px;line-height:1.5}
+.status{display:inline-block;padding:5px 9px;border-radius:8px;background:#214b3c;color:#f0d88e;font-size:12px}
 .bottom-nav{display:none}
 footer{text-align:center;color:var(--muted);border-top:1px solid var(--line);padding:25px;background:var(--panel)}
 @media(max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:650px){
- .top{padding:9px 10px;align-items:flex-start}.logo{font-size:16px;padding-top:8px}
- .top-actions{gap:5px;max-width:76%}.top-actions>.btn{padding:8px 9px;font-size:12px}
- .settings{gap:2px;padding:3px}.lang-switch button{padding:7px 6px;font-size:10px}.theme-switch{padding:6px;min-width:31px}
- main{padding:15px 13px 100px}.hero{padding:25px 20px;min-height:205px}.hero:after{right:12px;top:30px;font-size:65px;opacity:.6}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-image{height:140px}.product-info{padding:10px}
- .product-name{font-size:14px}.price{font-size:17px}.detail-layout{grid-template-columns:1fr}.detail-image{min-height:210px}
- .bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:60;display:flex;justify-content:space-around;background:var(--header);border-top:1px solid var(--line);padding:9px 3px calc(9px + env(safe-area-inset-bottom))}
- .bottom-nav button{background:none;border:0;color:var(--muted);font-size:11px;display:grid;gap:4px;justify-items:center}
- .bottom-nav button.active{color:var(--gold)}.bottom-nav b{font-size:19px}
+ .top{padding:9px 10px;align-items:flex-start}
+ .logo{font-size:16px;padding-top:8px}
+ .top-actions{gap:5px;max-width:76%}
+ .top-actions>.btn{padding:8px 9px;font-size:12px}
+ .settings{gap:2px;padding:3px}
+ .lang-switch button{padding:7px 6px;font-size:10px}
+ .theme-switch{padding:6px;min-width:31px}
+ main{padding:15px 13px 100px}
+ .hero{padding:25px 20px;min-height:205px}
+ .hero:after{right:12px;top:30px;font-size:65px;opacity:.6}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .product-image{height:140px}
+ .product-info{padding:10px}
+ .product-name{font-size:14px}
+ .price{font-size:17px}
+ .detail-layout{grid-template-columns:1fr}
+ .detail-image{min-height:210px}
+ .bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;z-index:60;display:flex;
+  justify-content:space-around;background:var(--header);border-top:1px solid var(--line);
+  padding:9px 3px calc(9px + env(safe-area-inset-bottom))
+ }
+ .bottom-nav button{
+  background:none;border:0;color:var(--muted);font-size:11px;
+  display:grid;gap:4px;justify-items:center
+ }
+ .bottom-nav button.active{color:var(--gold)}
+ .bottom-nav b{font-size:19px}
 }
-@media(max-width:390px){.logo{font-size:14px}.top-actions>.btn{padding:7px;font-size:11px}.lang-switch button{padding:6px 5px}}
+@media(max-width:390px){
+ .logo{font-size:14px}
+ .top-actions>.btn{padding:7px;font-size:11px}
+ .lang-switch button{padding:6px 5px}
+}
 </style>
 </head>
 <body>
+
 <div class="holiday-strip" data-i18n="holiday">❄️ НОВОГОДНЕЕ НАСТРОЕНИЕ В DORDOI SHOP · ВЫГОДНЫЕ ПОКУПКИ 🎁</div>
-<header><div class="top">
- <a class="logo" href="#/">DORDOI <span>SHOP</span> ❄</a>
- <div class="top-actions">
-  <div class="settings" aria-label="Настройки сайта">
-   <div class="lang-switch" aria-label="Выбор языка">
-    <button type="button" data-lang="ru" onclick="setLanguage('ru')">RU</button>
-    <button type="button" data-lang="ky" onclick="setLanguage('ky')">KG</button>
-    <button type="button" data-lang="en" onclick="setLanguage('en')">EN</button>
+
+<header>
+ <div class="top">
+  <a class="logo" href="#/">DORDOI <span>SHOP</span> ❄</a>
+  <div class="top-actions">
+   <div class="settings" aria-label="Настройки сайта">
+    <div class="lang-switch" aria-label="Выбор языка">
+     <button type="button" data-lang="ru" onclick="setLanguage('ru')">RU</button>
+     <button type="button" data-lang="ky" onclick="setLanguage('ky')">KG</button>
+     <button type="button" data-lang="en" onclick="setLanguage('en')">EN</button>
+    </div>
+    <button class="theme-switch" id="themeButton" type="button" onclick="toggleTheme" aria-label="Сменить тему">🌙</button>
    </div>
-   <button class="theme-switch" id="themeButton" type="button" onclick="toggleTheme()" aria-label="Сменить тему">🌙</button>
+   <button class="btn" onclick="go('/favorites')" aria-label="Favorites">♡ <span id="favCount">0</span></button>
+   <button class="btn" onclick="go('/cart')" aria-label="Cart">🛒 <span id="cartCount">0</span></button>
+   <button class="btn primary" id="accountButton" onclick="accountClick()">Войти</button>
   </div>
-  <button class="btn" onclick="go('/favorites')" aria-label="Favorites">♡ <span id="favCount">0</span></button>
-  <button class="btn" onclick="go('/cart')" aria-label="Cart">🛒 <span id="cartCount">0</span></button>
-  <button class="btn primary" id="accountButton" onclick="accountClick()">Войти</button>
  </div>
-</div></header>
+</header>
+
 <main>
 <section class="page" id="page-home">
- <div class="hero"><h1 data-i18n="heroTitle">Новогодние покупки — выгодно! 🎁</h1>
- <p data-i18n="heroText">Выбирай товары с Дордоя по привлекательным ценам. Новинки, подарки и полезные вещи с доставкой по всему Кыргызстану.</p>
- <button class="btn" onclick="go('/catalog')" data-i18n="toCatalog">Перейти в каталог →</button></div>
- <div class="search"><input id="homeSearch" data-i18n-placeholder="search" placeholder="🔍 Найти товар..." oninput="syncSearch(this.value)"></div>
- <div class="section-head"><h2 data-i18n="categories">Категории</h2></div><div class="categories" id="homeCategories"></div>
- <div class="section-head"><h2 data-i18n="popular">Популярные товары ✨</h2><a href="#/catalog" class="muted" data-i18n="all">Все →</a></div>
+ <div class="hero">
+  <h1 data-i18n="heroTitle">Новогодние покупки — выгодно! 🎁</h1>
+  <p data-i18n="heroText">Выбирай товары с Дордоя по привлекательным ценам. Новинки, подарки и полезные вещи с доставкой по всему Кыргызстану.</p>
+  <button class="btn" onclick="go('/catalog')" data-i18n="toCatalog">Перейти в каталог →</button>
+ </div>
+ <div class="search">
+  <input id="homeSearch" data-i18n-placeholder="search" placeholder="🔍 Найти товар..." oninput="syncSearch(this.value)">
+ </div>
+ <div class="section-head"><h2 data-i18n="categories">Категории</h2></div>
+ <div class="categories" id="homeCategories"></div>
+ <div class="section-head">
+  <h2 data-i18n="popular">Популярные товары ✨</h2>
+  <a href="#/catalog" class="muted" data-i18n="all">Все →</a>
+ </div>
  <div class="grid" id="homeProducts"></div>
 </section>
-<section class="page" id="page-catalog"><h1 data-i18n="catalog">Каталог товаров</h1>
- <div class="search"><input id="catalogSearch" data-i18n-placeholder="search" placeholder="🔍 Поиск товаров..." oninput="syncSearch(this.value)"></div>
- <div class="categories" id="catalogCategories"></div><div class="section-head"><h2 data-i18n="allProducts">Все товары</h2><small id="catalogCount"></small></div>
+
+<section class="page" id="page-catalog">
+ <h1 data-i18n="catalog">Каталог товаров</h1>
+ <div class="search">
+  <input id="catalogSearch" data-i18n-placeholder="search" placeholder="🔍 Поиск товаров..." oninput="syncSearch(this.value)">
+ </div>
+ <div class="categories" id="catalogCategories"></div>
+ <div class="section-head">
+  <h2 data-i18n="allProducts">Все товары</h2>
+  <small id="catalogCount"></small>
+ </div>
  <div class="grid" id="catalogProducts"></div>
 </section>
-<section class="page" id="page-product"><button class="btn" onclick="go('/catalog')" data-i18n="back">← Назад в каталог</button><div id="productDetails"></div></section>
-<section class="page" id="page-cart"><h1 data-i18n="myCart">Моя корзина 🛒</h1><div id="cartContent"></div></section>
-<section class="page" id="page-favorites"><h1 data-i18n="favorites">Избранное ♡</h1><div class="grid" id="favoriteContent"></div></section>
-<section class="page" id="page-login"><h1 id="authHeading" data-i18n="login">Вход в аккаунт</h1>
- <div class="panel"><div class="form">
-  <label class="field"><span data-i18n="emailLabel">Email</span><input id="authEmail" type="email" autocomplete="email" placeholder="name@example.com"></label>
-  <label class="field"><span data-i18n="passwordLabel">Пароль</span><input id="authPassword" type="password" autocomplete="current-password" placeholder="••••••••"></label>
-  <button class="btn primary" id="authSubmit" onclick="authenticate()" data-i18n="login">Войти</button>
-  <button class="btn" id="authSwitch" onclick="switchAuth()" data-i18n="createAccount">Создать аккаунт</button>
-  <p class="notice" id="authMessage" role="status"></p>
- </div></div>
+
+<section class="page" id="page-product">
+ <button class="btn" onclick="go('/catalog')" data-i18n="back">← Назад в каталог</button>
+ <div id="productDetails"></div>
 </section>
-<section class="page" id="page-profile"><h1 data-i18n="myProfile">Мой профиль</h1><div class="panel" id="profileContent"></div></section>
-<section class="page" id="page-orders"><h1 data-i18n="myOrders">Мои заказы</h1><div id="ordersContent"></div></section>
-<section class="page" id="page-admin"><h1 data-i18n="adminPanel">Панель владельца 🎄</h1><p class="muted" data-i18n="adminDescription">Управление товарами и продажами DORDOI SHOP.</p>
- <div class="panel"><h2 data-i18n="ordersSales">Заказы и продажи 📦</h2><div class="form">
-  <label class="field"><span data-i18n="searchOrders">Поиск по товару, покупателю, телефону или номеру заказа</span><input id="adminOrderSearch" data-i18n-placeholder="searchPlaceholder" placeholder="Поиск..." oninput="renderAdminOrders()"></label>
-  <div class="row"><label class="field"><span data-i18n="fromDate">С даты</span><input id="adminDateFrom" type="date" onchange="renderAdminOrders()"></label><label class="field"><span data-i18n="toDate">По дату</span><input id="adminDateTo" type="date" onchange="renderAdminOrders()"></label></div>
-  <label class="field"><span data-i18n="orderStatus">Статус заказа</span><select id="adminOrderStatus" onchange="renderAdminOrders()">
-   <option value="" data-i18n="allStatuses">Все статусы</option><option value="pending" data-i18n="pending">Новый</option><option value="confirmed" data-i18n="confirmed">Подтверждён</option><option value="processing" data-i18n="processing">Собирается</option><option value="shipped" data-i18n="shipped">Отправлен</option><option value="delivered" data-i18n="delivered">Доставлен</option><option value="cancelled" data-i18n="cancelled">Отменён</option>
-  </select></label><button class="btn" onclick="clearOrderFilters()" data-i18n="resetFilters">Сбросить фильтры</button>
- </div><div id="adminOrderStats" class="notice" style="margin-top:15px"></div><div id="adminOrdersList"></div></div>
- <div class="panel"><h2 data-i18n="addProduct">Добавить товар</h2><div class="form">
-  <label class="field"><span data-i18n="productName">Название товара</span><input id="newName"></label>
-  <label class="field"><span data-i18n="category">Категория</span><select id="newCategory"></select></label>
-  <label class="field"><span data-i18n="priceSom">Цена в сомах</span><input id="newPrice" type="number" min="0" step="0.01"></label>
-  <label class="field"><span data-i18n="photoLink">Ссылка на фотографию</span><input id="newImage" type="url" placeholder="https://..."></label>
-  <label class="field"><span data-i18n="description">Описание</span><textarea id="newDescription"></textarea></label>
-  <button class="btn primary" onclick="addProduct()" data-i18n="add">Добавить товар</button><p class="notice" id="adminMessage"></p>
- </div></div>
- <div class="section-head"><h2 data-i18n="storeProducts">Товары магазина</h2></div><div id="adminProducts"></div>
+
+<section class="page" id="page-cart">
+ <h1 data-i18n="myCart">Моя корзина 🛒</h1>
+ <div id="cartContent"></div>
+</section>
+
+<section class="page" id="page-favorites">
+ <h1 data-i18n="favorites">Избранное ♡</h1>
+ <div class="grid" id="favoriteContent"></div>
+</section>
+
+<section class="page" id="page-login">
+ <h1 id="authHeading" data-i18n="login">Вход в аккаунт</h1>
+ <div class="panel">
+  <div class="form">
+   <label class="field">
+    <span data-i18n="emailLabel">Email</span>
+    <input id="authEmail" type="email" autocomplete="email" placeholder="name@example.com">
+   </label>
+   <label class="field">
+    <span data-i18n="passwordLabel">Пароль</span>
+    <input id="authPassword" type="password" autocomplete="current-password" placeholder="••••••••">
+   </label>
+   <button class="btn primary" id="authSubmit" onclick="authenticate()" data-i18n="login">Войти</button>
+   <button class="btn" id="authSwitch" onclick="switchAuth()" data-i18n="createAccount">Создать аккаунт</button>
+   <p class="notice" id="authMessage" role="status"></p>
+  </div>
+ </div>
+</section>
+
+<section class="page" id="page-profile">
+ <h1 data-i18n="myProfile">Мой профиль</h1>
+ <div class="panel" id="profileContent"></div>
+</section>
+
+<section class="page" id="page-orders">
+ <h1 data-i18n="myOrders">Мои заказы</h1>
+ <div id="ordersContent"></div>
+</section>
+
+<section class="page" id="page-admin">
+ <h1 data-i18n="adminPanel">Панель владельца 🎄</h1>
+ <p class="muted" data-i18n="adminDescription">Управление товарами и продажами DORDOI SHOP.</p>
+
+ <div class="panel">
+  <h2 data-i18n="ordersSales">Заказы и продажи 📦</h2>
+  <div class="form">
+   <label class="field">
+    <span data-i18n="searchOrders">Поиск по товару, покупателю, телефону или номеру заказа</span>
+    <input id="adminOrderSearch" data-i18n-placeholder="searchPlaceholder" placeholder="Поиск..." oninput="renderAdminOrders()">
+   </label>
+   <div class="row">
+    <label class="field">
+     <span data-i18n="fromDate">С даты</span>
+     <input id="adminDateFrom" type="date" onchange="renderAdminOrders()">
+    </label>
+    <label class="field">
+     <span data-i18n="toDate">По дату</span>
+     <input id="adminDateTo" type="date" onchange="renderAdminOrders()">
+    </label>
+   </div>
+   <label class="field">
+    <span data-i18n="orderStatus">Статус заказа</span>
+    <select id="adminOrderStatus" onchange="renderAdminOrders()">
+     <option value="" data-i18n="allStatuses">Все статусы</option>
+     <option value="pending" data-i18n="pending">Новый</option>
+     <option value="confirmed" data-i18n="confirmed">Подтверждён</option>
+     <option value="processing" data-i18n="processing">Собирается</option>
+     <option value="shipped" data-i18n="shipped">Отправлен</option>
+     <option value="delivered" data-i18n="delivered">Доставлен</option>
+     <option value="cancelled" data-i18n="cancelled">Отменён</option>
+    </select>
+   </label>
+   <button class="btn" onclick="clearOrderFilters()" data-i18n="resetFilters">Сбросить фильтры</button>
+  </div>
+  <div id="adminOrderStats" class="notice" style="margin-top:15px"></div>
+  <div id="adminOrdersList"></div>
+ </div>
+
+ <div class="panel">
+  <h2 data-i18n="addProduct">Добавить товар</h2>
+  <div class="form">
+   <label class="field">
+    <span data-i18n="productName">Название товара</span>
+    <input id="newName">
+   </label>
+   <label class="field">
+    <span data-i18n="category">Категория</span>
+    <select id="newCategory"></select>
+   </label>
+   <label class="field">
+    <span data-i18n="priceSom">Цена в сомах</span>
+    <input id="newPrice" type="number" min="0" step="0.01">
+   </label>
+   <label class="field">
+    <span data-i18n="photoLink">Ссылка на фотографию</span>
+    <input id="newImage" type="url" placeholder="https://...">
+   </label>
+   <label class="field">
+    <span data-i18n="description">Описание</span>
+    <textarea id="newDescription"></textarea>
+   </label>
+   <button class="btn primary" onclick="addProduct()" data-i18n="add">Добавить товар</button>
+   <p class="notice" id="adminMessage"></p>
+  </div>
+ </div>
+
+ <div class="section-head"><h2 data-i18n="storeProducts">Товары магазина</h2></div>
+ <div id="adminProducts"></div>
 </section>
 </main>
+
 <nav class="bottom-nav">
  <button onclick="go('/')" data-route="/"><b>⌂</b><span data-i18n="home">Главная</span></button>
  <button onclick="go('/catalog')" data-route="/catalog"><b>▦</b><span data-i18n="catalogShort">Каталог</span></button>
@@ -161,272 +366,1082 @@ footer{text-align:center;color:var(--muted);border-top:1px solid var(--line);pad
  <button onclick="go('/cart')" data-route="/cart"><b>🛒</b><span data-i18n="cartShort">Корзина</span></button>
  <button onclick="accountClick()" data-route="/profile"><b>♙</b><span data-i18n="profileShort">Профиль</span></button>
 </nav>
-<footer><div class="logo">DORDOI <span>SHOP</span> ❄</div><p data-i18n="slogan">Покупай на Дордое. Продавай выгодно.</p><p data-i18n="delivery">Доставка по всему Кыргызстану</p><small>© 2026 DORDOI SHOP</small></footer>
+
+<footer>
+ <div class="logo">DORDOI <span>SHOP</span> ❄</div>
+ <p data-i18n="slogan">Покупай на Дордое. Продавай выгодно.</p>
+ <p data-i18n="delivery">Доставка по всему Кыргызстану</p>
+ <small>© 2026 DORDOI SHOP</small>
+</footer>
 
 <script>
-/* SUPABASE: используется только публичный publishable key. Не добавляйте сюда service_role key. */
+/* Supabase: только публичный publishable key. Service role key на сайт не добавлять. */
 const SUPABASE_URL="https://njpcqlnogyegclfcsxci.supabase.co";
 const SUPABASE_KEY="sb_publishable_pLdY0PtoaL1fDw3ba7WpuQ_DlgJNPWY";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 const translations={
 ru:{
-holiday:"❄️ НОВОГОДНЕЕ НАСТРОЕНИЕ В DORDOI SHOP · ВЫГОДНЫЕ ПОКУПКИ 🎁",heroTitle:"Новогодние покупки — выгодно! 🎁",heroText:"Выбирай товары с Дордоя по привлекательным ценам. Новинки, подарки и полезные вещи с доставкой по всему Кыргызстану.",toCatalog:"Перейти в каталог →",categories:"Категории",popular:"Популярные товары ✨",all:"Все →",search:"🔍 Найти товар...",catalog:"Каталог товаров",allProducts:"Все товары",back:"← Назад в каталог",myCart:"Моя корзина 🛒",favorites:"Избранное ♡",login:"Войти",createAccount:"Создать аккаунт",emailLabel:"Email",passwordLabel:"Пароль",myProfile:"Мой профиль",myOrders:"Мои заказы",adminPanel:"Панель владельца 🎄",adminDescription:"Управление товарами и продажами DORDOI SHOP.",ordersSales:"Заказы и продажи 📦",searchOrders:"Поиск по товару, покупателю, телефону или номеру заказа",fromDate:"С даты",toDate:"По дату",orderStatus:"Статус заказа",allStatuses:"Все статусы",pending:"Новый",confirmed:"Подтверждён",processing:"Собирается",shipped:"Отправлен",delivered:"Доставлен",cancelled:"Отменён",resetFilters:"Сбросить фильтры",addProduct:"Добавить товар",productName:"Название товара",category:"Категория",priceSom:"Цена в сомах",photoLink:"Ссылка на фотографию",description:"Описание",add:"Добавить товар",storeProducts:"Товары магазина",home:"Главная",catalogShort:"Каталог",favoritesShort:"Избранное",cartShort:"Корзина",profileShort:"Профиль",slogan:"Покупай на Дордое. Продавай выгодно.",delivery:"Доставка по всему Кыргызстану",allGoods:"Все товары",addCart:"В корзину",inFavorites:"♥ В избранном",toFavorites:"♡ В избранное",noProducts:"Товары скоро появятся 🎁",notFound:"Ничего не найдено.",added:"Товар добавлен в корзину.",emptyFavorites:"В избранном пока пусто.",emptyCart:"Корзина пока пуста.",total:"Итого",quantity:"Количество",checkoutNotice:"Для оформления заказа войди в аккаунт и укажи данные для доставки.",fullName:"Имя и фамилия",phone:"Телефон",address:"Адрес доставки",comment:"Комментарий к заказу",confirmOrder:"Подтвердить заказ",loginToOrder:"Войти, чтобы оформить заказ",fillFields:"Заполни имя, телефон и адрес доставки.",creating:"Создаём заказ...",orderFailed:"Не удалось оформить заказ: ",orderCreated:"Заказ успешно оформлен!",welcome:"Добро пожаловать!",owner:"Владелец / Администратор",buyer:"Покупатель",myOrdersButton:"Мои заказы",ownerPanel:"Панель владельца",logout:"Выйти",noOrders:"У тебя пока нет заказов.",loginFirst:"Сначала войди в аккаунт.",accessDenied:"Доступ запрещён. Проверь роль аккаунта.",noProductsYet:"Товаров пока нет.",saveProduct:"Сохраняем товар...",productAdded:"Товар добавлен!",delete:"Удалить",deleteConfirm:"Удалить этот товар?",noOrdersFound:"По выбранным условиям заказов нет.",orderNumber:"Заказ №",customer:"Покупатель",date:"Дата",orderSum:"Сумма заказов без отменённых",ordersCount:"Заказов",statusChanged:"Статус изменён.",passwordShort:"Пароль должен содержать не менее 6 символов.",fillLogin:"Заполни email и пароль.",wait:"Подождите...",registrationDone:"Регистрация прошла! Проверь почту и подтверди email, затем войди.",accountCreated:"Создание аккаунта",loginTitle:"Вход в аккаунт",notAvailable:"Товар не найден или больше не доступен.",noDescription:"Описание пока не добавлено.",deliveryShort:"Доставка по Кыргызстану",orderItemsMissing:"Состав заказа не найден",phoneMissing:"Телефон не указан",searchPlaceholder:"Поиск...",loadError:"Не удалось загрузить заказы",orderError:"Ошибка загрузки: ",productError:"Не удалось загрузить товары: ",emptyName:"Укажи название и корректную цену товара.",selectCategory:"Выбери категорию",themeDark:"Включить тёмную тему",themeLight:"Включить светлую тему",adminSearchHint:"Поиск...",noCategories:"Категории не добавлены"
+holiday:"❄️ НОВОГОДНЕЕ НАСТРОЕНИЕ В DORDOI SHOP · ВЫГОДНЫЕ ПОКУПКИ 🎁",
+heroTitle:"Новогодние покупки — выгодно! 🎁",
+heroText:"Выбирай товары с Дордоя по привлекательным ценам. Новинки, подарки и полезные вещи с доставкой по всему Кыргызстану.",
+toCatalog:"Перейти в каталог →",categories:"Категории",popular:"Популярные товары ✨",all:"Все →",
+search:"🔍 Найти товар...",catalog:"Каталог товаров",allProducts:"Все товары",back:"← Назад в каталог",
+myCart:"Моя корзина 🛒",favorites:"Избранное ♡",login:"Войти",createAccount:"Создать аккаунт",
+emailLabel:"Email",passwordLabel:"Пароль",myProfile:"Мой профиль",myOrders:"Мои заказы",
+adminPanel:"Панель владельца 🎄",adminDescription:"Управление товарами и продажами DORDOI SHOP.",
+ordersSales:"Заказы и продажи 📦",searchOrders:"Поиск по товару, покупателю, телефону или номеру заказа",
+fromDate:"С даты",toDate:"По дату",orderStatus:"Статус заказа",allStatuses:"Все статусы",
+pending:"Новый",confirmed:"Подтверждён",processing:"Собирается",shipped:"Отправлен",
+delivered:"Доставлен",cancelled:"Отменён",resetFilters:"Сбросить фильтры",
+addProduct:"Добавить товар",productName:"Название товара",category:"Категория",
+priceSom:"Цена в сомах",photoLink:"Ссылка на фотографию",description:"Описание",
+add:"Добавить товар",storeProducts:"Товары магазина",home:"Главная",catalogShort:"Каталог",
+favoritesShort:"Избранное",cartShort:"Корзина",profileShort:"Профиль",
+slogan:"Покупай на Дордое. Продавай выгодно.",delivery:"Доставка по всему Кыргызстану",
+allGoods:"Все товары",addCart:"В корзину",inFavorites:"♥ В избранном",toFavorites:"♡ В избранное",
+noProducts:"Товары скоро появятся 🎁",notFound:"Ничего не найдено.",added:"Товар добавлен в корзину.",
+emptyFavorites:"В избранном пока пусто.",emptyCart:"Корзина пока пуста.",total:"Итого",
+quantity:"Количество",checkoutNotice:"Для оформления заказа войди в аккаунт и укажи данные для доставки.",
+fullName:"Имя и фамилия",phone:"Телефон",address:"Адрес доставки",comment:"Комментарий к заказу",
+confirmOrder:"Подтвердить заказ",loginToOrder:"Войти, чтобы оформить заказ",
+fillFields:"Заполни имя, телефон и адрес доставки.",creating:"Создаём заказ...",
+orderFailed:"Не удалось оформить заказ: ",orderCreated:"Заказ успешно оформлен!",
+welcome:"Добро пожаловать!",owner:"Владелец / Администратор",buyer:"Покупатель",
+myOrdersButton:"Мои заказы",ownerPanel:"Панель владельца",logout:"Выйти",
+noOrders:"У тебя пока нет заказов.",loginFirst:"Сначала войди в аккаунт.",
+accessDenied:"Доступ запрещён. Проверь роль аккаунта.",noProductsYet:"Товаров пока нет.",
+saveProduct:"Сохраняем товар...",productAdded:"Товар добавлен!",delete:"Удалить",
+deleteConfirm:"Удалить этот товар?",noOrdersFound:"По выбранным условиям заказов нет.",
+orderNumber:"Заказ №",customer:"Покупатель",date:"Дата",
+orderSum:"Сумма заказов без отменённых",ordersCount:"Заказов",
+statusChanged:"Статус изменён.",passwordShort:"Пароль должен содержать не менее 6 символов.",
+fillLogin:"Заполни email и пароль.",wait:"Подождите...",
+registrationDone:"Регистрация прошла! Проверь почту и подтверди email, затем войди.",
+accountCreated:"Создание аккаунта",loginTitle:"Вход в аккаунт",
+notAvailable:"Товар не найден или больше не доступен.",noDescription:"Описание пока не добавлено.",
+deliveryShort:"Доставка по Кыргызстану",orderItemsMissing:"Состав заказа не найден",
+phoneMissing:"Телефон не указан",searchPlaceholder:"Поиск...",loadError:"Не удалось загрузить заказы",
+orderError:"Ошибка загрузки: ",productError:"Не удалось загрузить товары: ",
+emptyName:"Укажи название и корректную цену товара.",selectCategory:"Выбери категорию",
+themeDark:"Включить тёмную тему",themeLight:"Включить светлую тему",
+noCategories:"Категории не добавлены",chooseCategory:"Выбери категорию"
 },
 ky:{
-holiday:"❄️ DORDOI SHOP ЖАҢЫ ЖЫЛДЫК МААНАЙ · ПАЙДАЛУУ САТЫП АЛУУЛАР 🎁",heroTitle:"Жаңы жылдык сатып алуулар пайдалуу! 🎁",heroText:"Дордойдон товарларды ыңгайлуу баада танда. Жаңы товарлар, белектер жана пайдалуу буюмдар Кыргызстан боюнча жеткирүү менен.",toCatalog:"Каталогго өтүү →",categories:"Категориялар",popular:"Популярдуу товарлар ✨",all:"Баары →",search:"🔍 Товар издөө...",catalog:"Товарлар каталогу",allProducts:"Бардык товарлар",back:"← Каталогго кайтуу",myCart:"Менин себетим 🛒",favorites:"Тандалгандар ♡",login:"Кирүү",createAccount:"Аккаунт түзүү",emailLabel:"Email",passwordLabel:"Сырсөз",myProfile:"Менин профилим",myOrders:"Менин заказдарым",adminPanel:"Ээси үчүн панель 🎄",adminDescription:"DORDOI SHOP товарларын жана сатууларын башкаруу.",ordersSales:"Заказдар жана сатуулар 📦",searchOrders:"Товар, сатып алуучу, телефон же заказ номери боюнча издөө",fromDate:"Күндөн",toDate:"Күнгө чейин",orderStatus:"Заказдын абалы",allStatuses:"Бардык абалдар",pending:"Жаңы",confirmed:"Ырасталды",processing:"Даярдалууда",shipped:"Жөнөтүлдү",delivered:"Жеткирилди",cancelled:"Жокко чыгарылды",resetFilters:"Чыпкаларды тазалоо",addProduct:"Товар кошуу",productName:"Товардын аталышы",category:"Категория",priceSom:"Баасы (сом)",photoLink:"Сүрөттүн шилтемеси",description:"Сүрөттөмө",add:"Товар кошуу",storeProducts:"Дүкөндүн товарлары",home:"Башкы бет",catalogShort:"Каталог",favoritesShort:"Тандалгандар",cartShort:"Себет",profileShort:"Профиль",slogan:"Дордойдон сатып ал. Пайдалуу сат.",delivery:"Кыргызстан боюнча жеткирүү",allGoods:"Бардык товарлар",addCart:"Себетке",inFavorites:"♥ Тандалгандарда",toFavorites:"♡ Тандалгандарга",noProducts:"Товарлар жакында пайда болот 🎁",notFound:"Эч нерсе табылган жок.",added:"Товар себетке кошулду.",emptyFavorites:"Тандалгандар азырынча бош.",emptyCart:"Себет азырынча бош.",total:"Жалпы",quantity:"Саны",checkoutNotice:"Заказ берүү үчүн аккаунтка кирип, жеткирүү маалыматын толтур.",fullName:"Аты-жөнү",phone:"Телефон",address:"Жеткирүү дареги",comment:"Заказга комментарий",confirmOrder:"Заказды ырастоо",loginToOrder:"Заказ берүү үчүн кирүү",fillFields:"Аты-жөнүңдү, телефонуңду жана дарегиңди толтур.",creating:"Заказ түзүлүүдө...",orderFailed:"Заказ түзүлгөн жок: ",orderCreated:"Заказ ийгиликтүү түзүлдү!",welcome:"Кош келиңиз!",owner:"Ээси / Администратор",buyer:"Сатып алуучу",myOrdersButton:"Менин заказдарым",ownerPanel:"Ээси үчүн панель",logout:"Чыгуу",noOrders:"Азырынча заказдарың жок.",loginFirst:"Адегенде аккаунтка кир.",accessDenied:"Кирүүгө уруксат жок. Аккаунттун ролун текшер.",noProductsYet:"Азырынча товар жок.",saveProduct:"Товар сакталууда...",productAdded:"Товар кошулду!",delete:"Өчүрүү",deleteConfirm:"Бул товарды өчүрөсүңбү?",noOrdersFound:"Тандалган шарттар боюнча заказ жок.",orderNumber:"Заказ №",customer:"Сатып алуучу",date:"Дата",orderSum:"Жокко чыгарылбаган заказдардын суммасы",ordersCount:"Заказдар",statusChanged:"Заказдын абалы өзгөрдү.",passwordShort:"Сырсөз кеминде 6 белгиден турушу керек.",fillLogin:"Email жана сырсөздү толтур.",wait:"Күтө туруңуз...",registrationDone:"Каттоо ийгиликтүү! Почтаңызды текшерип, email дарегиңизди ырастап, андан кийин кириңиз.",accountCreated:"Аккаунт түзүү",loginTitle:"Аккаунтка кирүү",notAvailable:"Товар табылган жок же жеткиликтүү эмес.",noDescription:"Сүрөттөмө азырынча жок.",deliveryShort:"Кыргызстан боюнча жеткирүү",orderItemsMissing:"Заказдын курамы табылган жок",phoneMissing:"Телефон көрсөтүлгөн эмес",searchPlaceholder:"Издөө...",loadError:"Заказдарды жүктөө мүмкүн болгон жок",orderError:"Жүктөө катасы: ",productError:"Товарларды жүктөө мүмкүн болгон жок: ",emptyName:"Товардын аталышын жана туура баасын киргиз.",selectCategory:"Категорияны танда",themeDark:"Караңгы теманы күйгүзүү",themeLight:"Ачык теманы күйгүзүү",adminSearchHint:"Издөө...",noCategories:"Категориялар кошула элек"
+holiday:"❄️ DORDOI SHOP ЖАҢЫ ЖЫЛДЫК МААНАЙ · ПАЙДАЛУУ САТЫП АЛУУЛАР 🎁",
+heroTitle:"Жаңы жылдык сатып алуулар пайдалуу! 🎁",
+heroText:"Дордойдон товарларды ыңгайлуу баада танда. Жаңы товарлар, белектер жана пайдалуу буюмдар Кыргызстан боюнча жеткирүү менен.",
+toCatalog:"Каталогго өтүү →",categories:"Категориялар",popular:"Популярдуу товарлар ✨",all:"Баары →",
+search:"🔍 Товар издөө...",catalog:"Товарлар каталогу",allProducts:"Бардык товарлар",
+back:"← Каталогго кайтуу",myCart:"Менин себетим 🛒",favorites:"Тандалгандар ♡",
+login:"Кирүү",createAccount:"Аккаунт түзүү",emailLabel:"Email",passwordLabel:"Сырсөз",
+myProfile:"Менин профилим",myOrders:"Менин заказдарым",adminPanel:"Ээси үчүн панель 🎄",
+adminDescription:"DORDOI SHOP товарларын жана сатууларын башкаруу.",
+ordersSales:"Заказдар жана сатуулар 📦",
+searchOrders:"Товар, сатып алуучу, телефон же заказ номери боюнча издөө",
+fromDate:"Күндөн",toDate:"Күнгө чейин",orderStatus:"Заказдын абалы",
+allStatuses:"Бардык абалдар",pending:"Жаңы",confirmed:"Ырасталды",
+processing:"Даярдалууда",shipped:"Жөнөтүлдү",delivered:"Жеткирилди",
+cancelled:"Жокко чыгарылды",resetFilters:"Чыпкаларды тазалоо",
+addProduct:"Товар кошуу",productName:"Товардын аталышы",category:"Категория",
+priceSom:"Баасы (сом)",photoLink:"Сүрөттүн шилтемеси",description:"Сүрөттөмө",
+add:"Товар кошуу",storeProducts:"Дүкөндүн товарлары",home:"Башкы бет",
+catalogShort:"Каталог",favoritesShort:"Тандалгандар",cartShort:"Себет",
+profileShort:"Профиль",slogan:"Дордойдон сатып ал. Пайдалуу сат.",
+delivery:"Кыргызстан боюнча жеткирүү",allGoods:"Бардык товарлар",
+addCart:"Себетке",inFavorites:"♥ Тандалгандарда",toFavorites:"♡ Тандалгандарга",
+noProducts:"Товарлар жакында пайда болот 🎁",notFound:"Эч нерсе табылган жок.",
+added:"Товар себетке кошулду.",emptyFavorites:"Тандалгандар азырынча бош.",
+emptyCart:"Себет азырынча бош.",total:"Жалпы",quantity:"Саны",
+checkoutNotice:"Заказ берүү үчүн аккаунтка кирип, жеткирүү маалыматын толтур.",
+fullName:"Аты-жөнү",phone:"Телефон",address:"Жеткирүү дареги",
+comment:"Заказга комментарий",confirmOrder:"Заказды ырастоо",
+loginToOrder:"Заказ берүү үчүн кирүү",
+fillFields:"Аты-жөнүңдү, телефонуңду жана дарегиңди толтур.",
+creating:"Заказ түзүлүүдө...",orderFailed:"Заказ түзүлгөн жок: ",
+orderCreated:"Заказ ийгиликтүү түзүлдү!",welcome:"Кош келиңиз!",
+owner:"Ээси / Администратор",buyer:"Сатып алуучу",
+myOrdersButton:"Менин заказдарым",ownerPanel:"Ээси үчүн панель",
+logout:"Чыгуу",noOrders:"Азырынча заказдарың жок.",
+loginFirst:"Адегенде аккаунтка кир.",accessDenied:"Кирүүгө уруксат жок. Аккаунттун ролун текшер.",
+noProductsYet:"Азырынча товар жок.",saveProduct:"Товар сакталууда...",
+productAdded:"Товар кошулду!",delete:"Өчүрүү",deleteConfirm:"Бул товарды өчүрөсүңбү?",
+noOrdersFound:"Тандалган шарттар боюнча заказ жок.",orderNumber:"Заказ №",
+customer:"Сатып алуучу",date:"Дата",
+orderSum:"Жокко чыгарылбаган заказдардын суммасы",ordersCount:"Заказдар",
+statusChanged:"Заказдын абалы өзгөрдү.",
+passwordShort:"Сырсөз кеминде 6 белгиден турушу керек.",
+fillLogin:"Email жана сырсөздү толтур.",wait:"Күтө туруңуз...",
+registrationDone:"Каттоо ийгиликтүү! Почтаңызды текшерип, email дарегиңизди ырастап, андан кийин кириңиз.",
+accountCreated:"Аккаунт түзүү",loginTitle:"Аккаунтка кирүү",
+notAvailable:"Товар табылган жок же жеткиликтүү эмес.",
+noDescription:"Сүрөттөмө азырынча жок.",deliveryShort:"Кыргызстан боюнча жеткирүү",
+orderItemsMissing:"Заказдын курамы табылган жок",phoneMissing:"Телефон көрсөтүлгөн эмес",
+searchPlaceholder:"Издөө...",loadError:"Заказдарды жүктөө мүмкүн болгон жок",
+orderError:"Жүктөө катасы: ",productError:"Товарларды жүктөө мүмкүн болгон жок: ",
+emptyName:"Товардын аталышын жана туура баасын киргиз.",
+selectCategory:"Категорияны танда",themeDark:"Караңгы теманы күйгүзүү",
+themeLight:"Ачык теманы күйгүзүү",noCategories:"Категориялар кошула элек",
+chooseCategory:"Категорияны танда"
 },
 en:{
-holiday:"❄️ NEW YEAR MOOD AT DORDOI SHOP · GREAT DEALS 🎁",heroTitle:"New Year shopping for less! 🎁",heroText:"Choose products from Dordoi at great prices. New arrivals, gifts and useful items delivered across Kyrgyzstan.",toCatalog:"Go to catalog →",categories:"Categories",popular:"Popular products ✨",all:"All →",search:"🔍 Search products...",catalog:"Product catalog",allProducts:"All products",back:"← Back to catalog",myCart:"My cart 🛒",favorites:"Favorites ♡",login:"Sign in",createAccount:"Create account",emailLabel:"Email",passwordLabel:"Password",myProfile:"My profile",myOrders:"My orders",adminPanel:"Owner dashboard 🎄",adminDescription:"Manage DORDOI SHOP products and sales.",ordersSales:"Orders and sales 📦",searchOrders:"Search by product, customer, phone or order number",fromDate:"From date",toDate:"To date",orderStatus:"Order status",allStatuses:"All statuses",pending:"New",confirmed:"Confirmed",processing:"Processing",shipped:"Shipped",delivered:"Delivered",cancelled:"Cancelled",resetFilters:"Reset filters",addProduct:"Add product",productName:"Product name",category:"Category",priceSom:"Price in soms",photoLink:"Photo URL",description:"Description",add:"Add product",storeProducts:"Store products",home:"Home",catalogShort:"Catalog",favoritesShort:"Favorites",cartShort:"Cart",profileShort:"Profile",slogan:"Buy at Dordoi. Sell profitably.",delivery:"Delivery across Kyrgyzstan",allGoods:"All products",addCart:"Add to cart",inFavorites:"♥ In favorites",toFavorites:"♡ Add to favorites",noProducts:"Products coming soon 🎁",notFound:"No products found.",added:"Product added to cart.",emptyFavorites:"Your favorites are empty.",emptyCart:"Your cart is empty.",total:"Total",quantity:"Quantity",checkoutNotice:"Sign in and enter your delivery details to place an order.",fullName:"Full name",phone:"Phone",address:"Delivery address",comment:"Order comment",confirmOrder:"Place order",loginToOrder:"Sign in to place an order",fillFields:"Enter your name, phone and delivery address.",creating:"Creating order...",orderFailed:"Could not place order: ",orderCreated:"Order placed successfully!",welcome:"Welcome!",owner:"Owner / Administrator",buyer:"Customer",myOrdersButton:"My orders",ownerPanel:"Owner dashboard",logout:"Sign out",noOrders:"You have no orders yet.",loginFirst:"Please sign in first.",accessDenied:"Access denied. Check your account role.",noProductsYet:"No products yet.",saveProduct:"Saving product...",productAdded:"Product added!",delete:"Delete",deleteConfirm:"Delete this product?",noOrdersFound:"No orders match your filters.",orderNumber:"Order #",customer:"Customer",date:"Date",orderSum:"Order total excluding cancellations",ordersCount:"Orders",statusChanged:"Order status updated.",passwordShort:"Password must contain at least 6 characters.",fillLogin:"Enter your email and password.",wait:"Please wait...",registrationDone:"Registration successful! Check your email, confirm it, then sign in.",accountCreated:"Create account",loginTitle:"Sign in",notAvailable:"Product not found or no longer available.",noDescription:"No description yet.",deliveryShort:"Delivery across Kyrgyzstan",orderItemsMissing:"Order items not found",phoneMissing:"Phone not provided",searchPlaceholder:"Search...",loadError:"Could not load orders",orderError:"Loading error: ",productError:"Could not load products: ",emptyName:"Enter a product name and valid price.",selectCategory:"Choose a category",themeDark:"Switch to dark theme",themeLight:"Switch to light theme",adminSearchHint:"Search...",noCategories:"No categories added"
+holiday:"❄️ NEW YEAR MOOD AT DORDOI SHOP · GREAT DEALS 🎁",
+heroTitle:"New Year shopping for less! 🎁",
+heroText:"Choose products from Dordoi at great prices. New arrivals, gifts and useful items delivered across Kyrgyzstan.",
+toCatalog:"Go to catalog →",categories:"Categories",popular:"Popular products ✨",all:"All →",
+search:"🔍 Search products...",catalog:"Product catalog",allProducts:"All products",
+back:"← Back to catalog",myCart:"My cart 🛒",favorites:"Favorites ♡",
+login:"Sign in",createAccount:"Create account",emailLabel:"Email",passwordLabel:"Password",
+myProfile:"My profile",myOrders:"My orders",adminPanel:"Owner dashboard 🎄",
+adminDescription:"Manage DORDOI SHOP products and sales.",
+ordersSales:"Orders and sales 📦",
+searchOrders:"Search by product, customer, phone or order number",
+fromDate:"From date",toDate:"To date",orderStatus:"Order status",
+allStatuses:"All statuses",pending:"New",confirmed:"Confirmed",
+processing:"Processing",shipped:"Shipped",delivered:"Delivered",
+cancelled:"Cancelled",resetFilters:"Reset filters",addProduct:"Add product",
+productName:"Product name",category:"Category",priceSom:"Price in soms",
+photoLink:"Photo URL",description:"Description",add:"Add product",
+storeProducts:"Store products",home:"Home",catalogShort:"Catalog",
+favoritesShort:"Favorites",cartShort:"Cart",profileShort:"Profile",
+slogan:"Buy at Dordoi. Sell profitably.",delivery:"Delivery across Kyrgyzstan",
+allGoods:"All products",addCart:"Add to cart",inFavorites:"♥ In favorites",
+toFavorites:"♡ Add to favorites",noProducts:"Products coming soon 🎁",
+notFound:"No products found.",added:"Product added to cart.",
+emptyFavorites:"Your favorites are empty.",emptyCart:"Your cart is empty.",
+total:"Total",quantity:"Quantity",
+checkoutNotice:"Sign in and enter your delivery details to place an order.",
+fullName:"Full name",phone:"Phone",address:"Delivery address",
+comment:"Order comment",confirmOrder:"Place order",
+loginToOrder:"Sign in to place an order",
+fillFields:"Enter your name, phone and delivery address.",
+creating:"Creating order...",orderFailed:"Could not place order: ",
+orderCreated:"Order placed successfully!",welcome:"Welcome!",
+owner:"Owner / Administrator",buyer:"Customer",myOrdersButton:"My orders",
+ownerPanel:"Owner dashboard",logout:"Sign out",noOrders:"You have no orders yet.",
+loginFirst:"Please sign in first.",accessDenied:"Access denied. Check your account role.",
+noProductsYet:"No products yet.",saveProduct:"Saving product...",
+productAdded:"Product added!",delete:"Delete",deleteConfirm:"Delete this product?",
+noOrdersFound:"No orders match your filters.",orderNumber:"Order #",
+customer:"Customer",date:"Date",
+orderSum:"Order total excluding cancellations",ordersCount:"Orders",
+statusChanged:"Order status updated.",
+passwordShort:"Password must contain at least 6 characters.",
+fillLogin:"Enter your email and password.",wait:"Please wait...",
+registrationDone:"Registration successful! Check your email, confirm it, then sign in.",
+accountCreated:"Create account",loginTitle:"Sign in",
+notAvailable:"Product not found or no longer available.",
+noDescription:"No description yet.",deliveryShort:"Delivery across Kyrgyzstan",
+orderItemsMissing:"Order items not found",phoneMissing:"Phone not provided",
+searchPlaceholder:"Search...",loadError:"Could not load orders",
+orderError:"Loading error: ",productError:"Could not load products: ",
+emptyName:"Enter a product name and valid price.",
+selectCategory:"Choose a category",themeDark:"Switch to dark theme",
+themeLight:"Switch to light theme",noCategories:"No categories added",
+chooseCategory:"Choose a category"
 }
 };
 
 let lang=localStorage.getItem("ds_language")||"ru";
 if(!translations[lang])lang="ru";
 let theme=localStorage.getItem("ds_theme")||"dark";
-let products=[],categories=[],currentUser=null,isAdmin=false,selectedCategory="Все",searchText="",registerMode=false;
+let products=[],categories=[],currentUser=null,isAdmin=false;
+let selectedCategory="Все",searchText="",registerMode=false;
 let favorites=JSON.parse(localStorage.getItem("ds_favorites")||"[]");
 let cart=JSON.parse(localStorage.getItem("ds_cart")||"[]");
 let adminRequest=0;
 
 function t(k){return translations[lang]?.[k]||translations.ru[k]||k}
-function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function money(v){return Number(v||0).toLocaleString(lang==="en"?"en-US":lang==="ky"?"ky-KG":"ru-RU")+" сом"}
-function setLanguage(v){
- lang=translations[v]?v:"ru";localStorage.setItem("ds_language",lang);document.documentElement.lang=lang;
- document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));
- applyTranslations();renderEverything();
+
+function esc(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
 }
+
+function money(v){
+ return Number(v||0).toLocaleString(
+  lang==="en"?"en-US":lang==="ky"?"ky-KG":"ru-RU"
+ )+" сом";
+}
+
+function setLanguage(v){
+ lang=translations[v]?v:"ru";
+ localStorage.setItem("ds_language",lang);
+ document.documentElement.lang=lang;
+ document.querySelectorAll("[data-lang]").forEach(b=>{
+  b.classList.toggle("active",b.dataset.lang===lang);
+ });
+ applyTranslations();
+ renderEverything();
+}
+
 function applyTranslations(){
- document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(el.tagName==="OPTION")el.textContent=t(k);else el.textContent=t(k)});
- document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>el.placeholder=t(el.dataset.i18nPlaceholder));
- document.getElementById("authHeading").textContent=registerMode?t("accountCreated"):t("loginTitle");
- document.getElementById("authSubmit").textContent=registerMode?t("createAccount"):t("login");
- document.getElementById("authSwitch").textContent=registerMode?t("login"):t("createAccount");
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+  el.textContent=t(el.dataset.i18n);
+ });
+ document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{
+  el.placeholder=t(el.dataset.i18nPlaceholder);
+ });
+ document.getElementById("authHeading").textContent=
+  registerMode?t("accountCreated"):t("loginTitle");
+ document.getElementById("authSubmit").textContent=
+  registerMode?t("createAccount"):t("login");
+ document.getElementById("authSwitch").textContent=
+  registerMode?t("login"):t("createAccount");
+
  const themeBtn=document.getElementById("themeButton");
  themeBtn.textContent=theme==="dark"?"☀️":"🌙";
  themeBtn.title=theme==="dark"?t("themeLight"):t("themeDark");
  themeBtn.setAttribute("aria-label",themeBtn.title);
 }
+
 function setTheme(v){
- theme=v==="light"?"light":"dark";localStorage.setItem("ds_theme",theme);
+ theme=v==="light"?"light":"dark";
+ localStorage.setItem("ds_theme",theme);
  document.body.classList.toggle("light",theme==="light");
- document.querySelector('meta[name="theme-color"]').content=theme==="light"?"#f3f5f1":"#09131b";
+ document.querySelector('meta[name="theme-color"]').content=
+  theme==="light"?"#f3f5f1":"#09131b";
  applyTranslations();
 }
-function toggleTheme(){setTheme(theme==="dark"?"light":"dark")}
-function saveLocal(){localStorage.setItem("ds_favorites",JSON.stringify(favorites));localStorage.setItem("ds_cart",JSON.stringify(cart));updateCounts()}
-function updateCounts(){document.getElementById("favCount").textContent=favorites.length;document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+Number(x.quantity||0),0)}
-function go(path){if(location.hash==="#"+path)route();else location.hash="#"+path}
-function currentRoute(){return location.hash.replace(/^#/,"")||"/"}
-function showPage(id){document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));document.getElementById("page-"+id)?.classList.add("active");window.scrollTo(0,0)}
-function accountClick(){go(currentUser?"/profile":"/login")}
-function syncSearch(v){searchText=v;["homeSearch","catalogSearch"].forEach(id=>{const e=document.getElementById(id);if(e&&e.value!==v)e.value=v});renderProducts()}
 
+function toggleTheme(){setTheme(theme==="dark"?"light":"dark")}
+
+function saveLocal(){
+ localStorage.setItem("ds_favorites",JSON.stringify(favorites));
+ localStorage.setItem("ds_cart",JSON.stringify(cart));
+ updateCounts();
+}
+
+function updateCounts(){
+ document.getElementById("favCount").textContent=favorites.length;
+ document.getElementById("cartCount").textContent=
+  cart.reduce((s,x)=>s+Number(x.quantity||0),0);
+}
+
+function go(path){
+ if(location.hash==="#"+path)route();
+ else location.hash="#"+path;
+}
+
+function currentRoute(){return location.hash.replace(/^#/,"")||"/"}
+
+function showPage(id){
+ document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+ document.getElementById("page-"+id)?.classList.add("active");
+ window.scrollTo(0,0);
+}
+
+function accountClick(){go(currentUser?"/profile":"/login")}
+
+function syncSearch(v){
+ searchText=v;
+ ["homeSearch","catalogSearch"].forEach(id=>{
+  const e=document.getElementById(id);
+  if(e&&e.value!==v)e.value=v;
+ });
+ renderProducts();
+}
+
+/* Проверка роли пользователя выполняется через user_roles в Supabase. */
 async function checkAdmin(){
- isAdmin=false;if(!currentUser)return false;
- const {data,error}=await db.from("user_roles").select("role").eq("user_id",currentUser.id).maybeSingle();
- if(error){console.error("Role check:",error);return false}
+ isAdmin=false;
+ if(!currentUser)return false;
+
+ const {data,error}=await db.from("user_roles")
+  .select("role")
+  .eq("user_id",currentUser.id)
+  .maybeSingle();
+
+ if(error){
+  console.error("Role check:",error);
+  return false;
+ }
+
  isAdmin=String(data?.role||"").toLowerCase()==="admin";
  console.log("Signed-in role:",currentUser.email,data?.role||"no role");
  return isAdmin;
 }
-function updateHeader(){document.getElementById("accountButton").textContent=currentUser?t("myProfile"):t("login")}
 
+function updateHeader(){
+ document.getElementById("accountButton").textContent=
+  currentUser?t("myProfile"):t("login");
+}
+
+/* Поля products соответствуют реальной схеме:
+   category_id — UUID категории; images — массив ссылок на фото. */
 async function loadStore(){
  const [p,c]=await Promise.all([
-  db.from("products").select("*").eq("is_active",true).order("created_at",{ascending:false}),
-  db.from("categories").select("*").order("name")
+  db.from("products")
+   .select("*")
+   .eq("is_active",true)
+   .order("created_at",{ascending:false}),
+  db.from("categories")
+   .select("*")
+   .order("name")
  ]);
- if(p.error){console.error(p.error);alert(t("productError")+p.error.message)}
+
+ if(p.error){
+  console.error(p.error);
+  alert(t("productError")+p.error.message);
+ }
  if(c.error)console.error(c.error);
- products=p.data||[];categories=c.data||[];
- renderCategories();renderProducts();renderAdminCategories();
+
+ products=p.data||[];
+ categories=c.data||[];
+
+ renderCategories();
+ renderProducts();
+ renderAdminCategories();
 }
+
+/* Вспомогательные функции для правильной связи товара с категорией и фото. */
+function productCategoryName(p){
+ const c=categories.find(x=>String(x.id)===String(p.category_id));
+ return c?.name||t("category");
+}
+
+function productImage(p){
+ return Array.isArray(p?.images)?(p.images[0]||""):"";
+}
+
 function renderCategories(){
- const buttons=[`<button class="category ${selectedCategory==="Все"?"active":""}" onclick="setCategory('Все')">${t("allGoods")}</button>`,
- ...categories.map(c=>`<button class="category ${selectedCategory===c.name?"active":""}" onclick="setCategoryById('${esc(c.id)}')">${esc(c.name)}</button>`)].join("");
+ const buttons=[
+  `<button class="category ${selectedCategory==="Все"?"active":""}" onclick="setCategory('Все')">${t("allGoods")}</button>`,
+  ...categories.map(c=>`
+   <button class="category ${selectedCategory===String(c.id)?"active":""}"
+    onclick="setCategoryById('${esc(c.id)}')">${esc(c.name)}</button>
+  `)
+ ].join("");
+
  document.getElementById("homeCategories").innerHTML=buttons;
  document.getElementById("catalogCategories").innerHTML=buttons;
 }
-function setCategoryById(id){const c=categories.find(x=>String(x.id)===String(id));if(c)setCategory(c.name)}
-function setCategory(n){selectedCategory=n;renderCategories();renderProducts();go("/catalog")}
-function filteredProducts(){return products.filter(p=>(selectedCategory==="Все"||p.category===selectedCategory)&&(String(p.name||"")+" "+String(p.description||"")).toLowerCase().includes(searchText.toLowerCase()))}
-function productCard(p){
- const id=esc(p.id),img=p.image_url?`<img loading="lazy" src="${esc(p.image_url)}" alt="${esc(p.name)}" onerror="this.style.display='none'">`:"🎁";
- const fav=favorites.includes(String(p.id));
- return `<article class="product"><div class="product-image" role="button" tabindex="0" onclick="go('/product/${encodeURIComponent(p.id)}')" onkeydown="if(event.key==='Enter')go('/product/${encodeURIComponent(p.id)}')">${img}</div>
- <div class="product-info"><div class="product-name" onclick="go('/product/${encodeURIComponent(p.id)}')">${esc(p.name)}</div><div class="price">${money(p.price)}</div><small>${esc(p.category||t("category"))}</small>
- <button class="btn primary" onclick="addCart('${id}')">${t("addCart")}</button><button class="btn" onclick="toggleFavorite('${id}')">${fav?t("inFavorites"):t("toFavorites")}</button></div></article>`;
-}
-function renderProducts(){
- const list=filteredProducts(),html=list.length?list.map(productCard).join():`<div class="empty">${t("noProducts")}</div>`;
- document.getElementById("homeProducts").innerHTML=list.length?list.slice(0,8).map(productCard).join():html;
- document.getElementById("catalogProducts").innerHTML=html;document.getElementById("catalogCount").textContent=list.length;
-}
-function addCart(id){const p=products.find(x=>String(x.id)===String(id));if(!p)return;const i=cart.find(x=>String(x.id)===String(id));if(i)i.quantity++;else cart.push({id:String(id),quantity:1});saveLocal();alert(t("added"));if(currentRoute()==="/cart")renderCart()}
-function toggleFavorite(id){id=String(id);favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];saveLocal();renderProducts();if(currentRoute()==="/favorites")renderFavorites();if(currentRoute().startsWith("/product/"))renderProduct(id)}
-function renderFavorites(){const list=products.filter(p=>favorites.includes(String(p.id)));document.getElementById("favoriteContent").innerHTML=list.length?list.map(productCard).join():`<div class="empty">${t("emptyFavorites")}</div>`}
-function changeQty(id,n){const i=cart.find(x=>String(x.id)===String(id));if(!i)return;i.quantity+=n;if(i.quantity<=0)cart=cart.filter(x=>String(x.id)!==String(id));saveLocal();renderCart()}
-function removeCart(id){cart=cart.filter(x=>String(x.id)!==String(id));saveLocal();renderCart()}
-function renderCart(){
- const box=document.getElementById("cartContent");
- cart=cart.filter(i=>products.some(p=>String(p.id)===String(i.id))&&Number(i.quantity)>0);saveLocal();
- const rows=cart.map(i=>{const p=products.find(x=>String(x.id)===String(i.id));return `<div class="item-row">${p.image_url?`<img src="${esc(p.image_url)}" alt="">`:"<div>🎁</div>"}<div class="grow"><b>${esc(p.name)}</b><p class="price">${money(p.price)}</p><small>${t("quantity")}: ${i.quantity}</small></div><button class="btn" onclick="changeQty('${esc(p.id)}',-1)">−</button><button class="btn" onclick="changeQty('${esc(p.id)}',1)">+</button><button class="btn danger" onclick="removeCart('${esc(p.id)}')">✕</button></div>`}).join("");
- const total=cart.reduce((s,i)=>{const p=products.find(x=>String(x.id)===String(i.id));return s+(p?Number(p.price)*i.quantity:0)},0);
- box.innerHTML=rows?rows+`<div class="panel"><h2>${t("total")}: <span class="price">${money(total)}</span></h2><p class="notice">${t("checkoutNotice")}</p>${currentUser?`<div class="form">
- <label class="field"><span>${t("fullName")}</span><input id="checkoutName" value="${esc(currentUser.user_metadata?.full_name||"")}" autocomplete="name"></label>
- <label class="field"><span>${t("phone")}</span><input id="checkoutPhone" type="tel" autocomplete="tel" placeholder="+996..."></label>
- <label class="field"><span>${t("address")}</span><input id="checkoutAddress" autocomplete="street-address"></label>
- <label class="field"><span>${t("comment")}</span><textarea id="checkoutComment"></textarea></label>
- <button class="btn primary" id="checkoutButton" onclick="placeOrder()">${t("confirmOrder")}</button><p class="notice" id="checkoutMessage"></p></div>`:`<button class="btn primary" onclick="go('/login')">${t("loginToOrder")}</button>`}</div>`:`<div class="empty">${t("emptyCart")}</div>`;
+
+function setCategoryById(id){
+ selectedCategory=String(id);
+ renderCategories();
+ renderProducts();
+ go("/catalog");
 }
 
-/* RPC create_customer_order должна существовать в Supabase и сама проверять пользователя,
-   активность товаров и актуальные цены. */
-async function placeOrder(){
- if(!currentUser){go("/login");return}if(!cart.length)return;
- const customer_name=document.getElementById("checkoutName")?.value.trim()||"",phone=document.getElementById("checkoutPhone")?.value.trim()||"",address=document.getElementById("checkoutAddress")?.value.trim()||"",comment=document.getElementById("checkoutComment")?.value.trim()||"";
- const msg=document.getElementById("checkoutMessage"),btn=document.getElementById("checkoutButton");
- if(!customer_name||!phone||!address){msg.textContent=t("fillFields");return}
- btn.disabled=true;msg.textContent=t("creating");
- const items=cart.map(i=>({id:String(i.id),quantity:Number(i.quantity)}));
- const {data,error}=await db.rpc("create_customer_order",{p_customer_name:customer_name,p_phone:phone,p_address:address,p_comment:comment,p_items:items});
- if(error){console.error("Order RPC:",error);msg.textContent=t("orderFailed")+error.message;btn.disabled=false;return}
- cart=[];saveLocal();renderCart();alert(t("orderCreated"));go("/orders");
+function setCategory(value){
+ selectedCategory=value;
+ renderCategories();
+ renderProducts();
+ go("/catalog");
 }
-function renderProduct(id){
- const p=products.find(x=>String(x.id)===String(id)),box=document.getElementById("productDetails");
- if(!p){box.innerHTML=`<div class="empty">${t("notAvailable")}</div>`;return}
+
+function filteredProducts(){
+ return products.filter(p=>{
+  const categoryMatch=selectedCategory==="Все"||
+   String(p.category_id)===String(selectedCategory);
+
+  const searchMatch=(
+   String(p.name||"")+" "+String(p.description||"")
+  ).toLowerCase().includes(searchText.toLowerCase());
+
+  return categoryMatch&&searchMatch;
+ });
+}
+
+function productCard(p){
+ const id=esc(p.id);
+ const img=productImage(p);
  const fav=favorites.includes(String(p.id));
- box.innerHTML=`<div class="detail-layout">${p.image_url?`<img class="detail-image" src="${esc(p.image_url)}" alt="${esc(p.name)}">`:'<div class="detail-image" style="display:grid;place-items:center;font-size:70px">🎁</div>'}
- <div class="detail-info"><small>${esc(p.category||t("category"))}</small><h1>${esc(p.name)}</h1><div class="price" style="font-size:27px">${money(p.price)}</div><p>${esc(p.description||t("noDescription"))}</p><p class="muted">${t("deliveryShort")}</p>
- <button class="btn primary" onclick="addCart('${esc(p.id)}')">${t("addCart")}</button><button class="btn" onclick="toggleFavorite('${esc(p.id)}')">${fav?t("inFavorites"):t("toFavorites")}</button></div></div>`;
+
+ return `
+ <article class="product">
+  <div class="product-image" role="button" tabindex="0"
+   onclick="go('/product/${encodeURIComponent(p.id)}')"
+   onkeydown="if(event.key==='Enter')go('/product/${encodeURIComponent(p.id)}')">
+   ${img
+    ?`<img loading="lazy" src="${esc(img)}" alt="${esc(p.name)}" onerror="this.outerHTML='🎁'">`
+    :"🎁"}
+  </div>
+  <div class="product-info">
+   <div class="product-name" onclick="go('/product/${encodeURIComponent(p.id)}')">${esc(p.name)}</div>
+   <div class="price">${money(p.price)}</div>
+   <small>${esc(productCategoryName(p))}</small>
+   <button class="btn primary" onclick="addCart('${id}')">${t("addCart")}</button>
+   <button class="btn" onclick="toggleFavorite('${id}')">${fav?t("inFavorites"):t("toFavorites")}</button>
+  </div>
+ </article>`;
+}
+
+function renderProducts(){
+ const list=filteredProducts();
+ const html=list.length?list.map(productCard).join():
+  `<div class="empty">${t("noProducts")}</div>`;
+
+ document.getElementById("homeProducts").innerHTML=
+  list.length?list.slice(0,8).map(productCard).join():html;
+
+ document.getElementById("catalogProducts").innerHTML=html;
+ document.getElementById("catalogCount").textContent=list.length;
+}
+
+function addCart(id){
+ const p=products.find(x=>String(x.id)===String(id));
+ if(!p)return;
+
+ const i=cart.find(x=>String(x.id)===String(id));
+ if(i)i.quantity++;
+ else cart.push({id:String(id),quantity:1});
+
+ saveLocal();
+ alert(t("added"));
+ if(currentRoute()==="/cart")renderCart();
+}
+
+function toggleFavorite(id){
+ id=String(id);
+ favorites=favorites.includes(id)
+  ?favorites.filter(x=>x!==id)
+  :[...favorites,id];
+
+ saveLocal();
+ renderProducts();
+
+ if(currentRoute()==="/favorites")renderFavorites();
+ if(currentRoute().startsWith("/product/"))renderProduct(id);
+}
+
+function renderFavorites(){
+ const list=products.filter(p=>favorites.includes(String(p.id)));
+ document.getElementById("favoriteContent").innerHTML=
+  list.length?list.map(productCard).join():
+  `<div class="empty">${t("emptyFavorites")}</div>`;
+}
+
+function changeQty(id,n){
+ const i=cart.find(x=>String(x.id)===String(id));
+ if(!i)return;
+
+ i.quantity+=n;
+ if(i.quantity<=0)cart=cart.filter(x=>String(x.id)!==String(id));
+
+ saveLocal();
+ renderCart();
+}
+
+function removeCart(id){
+ cart=cart.filter(x=>String(x.id)!==String(id));
+ saveLocal();
+ renderCart();
+}
+
+function renderCart(){
+ const box=document.getElementById("cartContent");
+
+ cart=cart.filter(i=>
+  products.some(p=>String(p.id)===String(i.id))&&Number(i.quantity)>0
+ );
+ saveLocal();
+
+ const rows=cart.map(i=>{
+  const p=products.find(x=>String(x.id)===String(i.id));
+  if(!p)return "";
+
+  const img=productImage(p);
+
+  return `
+  <div class="item-row">
+   ${img?`<img src="${esc(img)}" alt="${esc(p.name)}">`:"<div>🎁</div>"}
+   <div class="grow">
+    <b>${esc(p.name)}</b>
+    <p class="price">${money(p.price)}</p>
+    <small>${t("quantity")}: ${i.quantity}</small>
+   </div>
+   <button class="btn" onclick="changeQty('${esc(p.id)}',-1)">−</button>
+   <button class="btn" onclick="changeQty('${esc(p.id)}',1)">+</button>
+   <button class="btn danger" onclick="removeCart('${esc(p.id)}')">✕</button>
+  </div>`;
+ }).join("");
+
+ const total=cart.reduce((s,i)=>{
+  const p=products.find(x=>String(x.id)===String(i.id));
+  return s+(p?Number(p.price)*i.quantity:0);
+ },0);
+
+ box.innerHTML=rows?rows+`
+  <div class="panel">
+   <h2>${t("total")}: <span class="price">${money(total)}</span></h2>
+   <p class="notice">${t("checkoutNotice")}</p>
+   ${currentUser?`
+    <div class="form">
+     <label class="field">
+      <span>${t("fullName")}</span>
+      <input id="checkoutName" value="${esc(currentUser.user_metadata?.full_name||"")}" autocomplete="name">
+     </label>
+     <label class="field">
+      <span>${t("phone")}</span>
+      <input id="checkoutPhone" type="tel" autocomplete="tel" placeholder="+996...">
+     </label>
+     <label class="field">
+      <span>${t("address")}</span>
+      <input id="checkoutAddress" autocomplete="street-address">
+     </label>
+     <label class="field">
+      <span>${t("comment")}</span>
+      <textarea id="checkoutComment"></textarea>
+     </label>
+     <button class="btn primary" id="checkoutButton" onclick="placeOrder()">${t("confirmOrder")}</button>
+     <p class="notice" id="checkoutMessage"></p>
+    </div>
+   `:`
+    <button class="btn primary" onclick="go('/login')">${t("loginToOrder")}</button>
+   `}
+  </div>
+ `:`<div class="empty">${t("emptyCart")}</div>`;
+}
+
+/* RPC create_customer_order принимает UUID товаров и проверяет актуальные цены на сервере. */
+async function placeOrder(){
+ if(!currentUser){go("/login");return}
+ if(!cart.length)return;
+
+ const customer_name=document.getElementById("checkoutName")?.value.trim()||"";
+ const phone=document.getElementById("checkoutPhone")?.value.trim()||"";
+ const address=document.getElementById("checkoutAddress")?.value.trim()||"";
+ const comment=document.getElementById("checkoutComment")?.value.trim()||"";
+ const msg=document.getElementById("checkoutMessage");
+ const btn=document.getElementById("checkoutButton");
+
+ if(!customer_name||!phone||!address){
+  msg.textContent=t("fillFields");
+  return;
+ }
+
+ btn.disabled=true;
+ msg.textContent=t("creating");
+
+ const items=cart.map(i=>({
+  id:String(i.id),
+  quantity:Number(i.quantity)
+ }));
+
+ const {data,error}=await db.rpc("create_customer_order",{
+  p_customer_name:customer_name,
+  p_phone:phone,
+  p_address:address,
+  p_comment:comment,
+  p_items:items
+ });
+
+ if(error){
+  console.error("Order RPC:",error);
+  msg.textContent=t("orderFailed")+error.message;
+  btn.disabled=false;
+  return;
+ }
+
+ cart=[];
+ saveLocal();
+ renderCart();
+ alert(t("orderCreated"));
+ go("/orders");
+}
+
+function renderProduct(id){
+ const p=products.find(x=>String(x.id)===String(id));
+ const box=document.getElementById("productDetails");
+
+ if(!p){
+  box.innerHTML=`<div class="empty">${t("notAvailable")}</div>`;
+  return;
+ }
+
+ const fav=favorites.includes(String(p.id));
+ const img=productImage(p);
+
+ box.innerHTML=`
+  <div class="detail-layout">
+   ${img
+    ?`<img class="detail-image" src="${esc(img)}" alt="${esc(p.name)}" onerror="this.outerHTML='<div class=&quot;detail-image&quot;>🎁</div>'">`
+    :'<div class="detail-image" style="display:grid;place-items:center;font-size:70px">🎁</div>'}
+   <div class="detail-info">
+    <small>${esc(productCategoryName(p))}</small>
+    <h1>${esc(p.name)}</h1>
+    <div class="price" style="font-size:27px">${money(p.price)}</div>
+    <p>${esc(p.description||t("noDescription"))}</p>
+    <p class="muted">${t("deliveryShort")}</p>
+    <button class="btn primary" onclick="addCart('${esc(p.id)}')">${t("addCart")}</button>
+    <button class="btn" onclick="toggleFavorite('${esc(p.id)}')">${fav?t("inFavorites"):t("toFavorites")}</button>
+   </div>
+  </div>`;
 }
 
 /* AUTH */
 async function authenticate(){
- const email=document.getElementById("authEmail").value.trim(),password=document.getElementById("authPassword").value,msg=document.getElementById("authMessage");
- if(!email||!password){msg.textContent=t("fillLogin");return}if(password.length<6){msg.textContent=t("passwordShort");return}
+ const email=document.getElementById("authEmail").value.trim();
+ const password=document.getElementById("authPassword").value;
+ const msg=document.getElementById("authMessage");
+
+ if(!email||!password){
+  msg.textContent=t("fillLogin");
+  return;
+ }
+ if(password.length<6){
+  msg.textContent=t("passwordShort");
+  return;
+ }
+
  msg.textContent=t("wait");
  const redirect=location.origin+location.pathname;
- const result=registerMode?await db.auth.signUp({email,password,options:{emailRedirectTo:redirect}}):await db.auth.signInWithPassword({email,password});
- if(result.error){msg.textContent=result.error.message;return}
- if(registerMode&&!result.data.session){msg.textContent=t("registrationDone");return}
- currentUser=result.data.user;await checkAdmin();updateHeader();go("/profile");renderProfile();
+
+ const result=registerMode
+  ?await db.auth.signUp({email,password,options:{emailRedirectTo:redirect}})
+  :await db.auth.signInWithPassword({email,password});
+
+ if(result.error){
+  msg.textContent=result.error.message;
+  return;
+ }
+
+ if(registerMode&&!result.data.session){
+  msg.textContent=t("registrationDone");
+  return;
+ }
+
+ currentUser=result.data.user;
+ await checkAdmin();
+ updateHeader();
+ go("/profile");
+ renderProfile();
 }
-function switchAuth(){registerMode=!registerMode;applyTranslations();document.getElementById("authMessage").textContent=""}
+
+function switchAuth(){
+ registerMode=!registerMode;
+ applyTranslations();
+ document.getElementById("authMessage").textContent="";
+}
+
 function renderProfile(){
  const box=document.getElementById("profileContent");
- if(!currentUser){box.innerHTML=`<p>${t("loginFirst")}</p><button class="btn primary" onclick="go('/login')">${t("login")}</button>`;return}
- box.innerHTML=`<h2>${t("welcome")}</h2><p>${esc(currentUser.email)}</p><p class="status">${isAdmin?t("owner"):t("buyer")}</p><div class="row"><button class="btn primary" onclick="go('/orders')">${t("myOrdersButton")}</button>${isAdmin?`<button class="btn" onclick="go('/admin')">${t("ownerPanel")}</button>`:""}<button class="btn danger" onclick="logout()">${t("logout")}</button></div>`;
+
+ if(!currentUser){
+  box.innerHTML=`
+   <p>${t("loginFirst")}</p>
+   <button class="btn primary" onclick="go('/login')">${t("login")}</button>`;
+  return;
+ }
+
+ box.innerHTML=`
+  <h2>${t("welcome")}</h2>
+  <p>${esc(currentUser.email)}</p>
+  <p class="status">${isAdmin?t("owner"):t("buyer")}</p>
+  <div class="row">
+   <button class="btn primary" onclick="go('/orders')">${t("myOrdersButton")}</button>
+   ${isAdmin?`<button class="btn" onclick="go('/admin')">${t("ownerPanel")}</button>`:""}
+   <button class="btn danger" onclick="logout()">${t("logout")}</button>
+  </div>`;
 }
-async function logout(){await db.auth.signOut();currentUser=null;isAdmin=false;updateHeader();go("/")}
+
+async function logout(){
+ await db.auth.signOut();
+ currentUser=null;
+ isAdmin=false;
+ updateHeader();
+ go("/");
+}
 
 /* ORDERS */
-const statusKeys={pending:"pending",confirmed:"confirmed",processing:"processing",shipped:"shipped",delivered:"delivered",cancelled:"cancelled"};
-function formatDate(v){return v?new Date(v).toLocaleString(lang==="en"?"en-US":lang==="ky"?"ky-KG":"ru-RU"):"—"}
-async function getOrderItems(ids){
- if(!ids.length)return {};const {data,error}=await db.from("order_items").select("*").in("order_id",ids);
- if(error){console.error("Order items:",error);return {}}
- return (data||[]).reduce((g,i)=>{(g[i.order_id]??=[]).push(i);return g},{});
+const statusKeys={
+ pending:"pending",
+ confirmed:"confirmed",
+ processing:"processing",
+ shipped:"shipped",
+ delivered:"delivered",
+ cancelled:"cancelled"
+};
+
+function formatDate(v){
+ return v?new Date(v).toLocaleString(
+  lang==="en"?"en-US":lang==="ky"?"ky-KG":"ru-RU"
+ ):"—";
 }
-function orderItemsHtml(items){return items?.length?items.map(i=>`<div class="row" style="font-size:13px"><span>${esc(i.product_name)} × ${esc(i.quantity)}</span><b>${money(Number(i.price)*Number(i.quantity))}</b></div>`).join(""):`<small>${t("orderItemsMissing")}</small>`}
+
+async function getOrderItems(ids){
+ if(!ids.length)return {};
+
+ const {data,error}=await db.from("order_items")
+  .select("*")
+  .in("order_id",ids);
+
+ if(error){
+  console.error("Order items:",error);
+  return {};
+ }
+
+ return (data||[]).reduce((g,i)=>{
+  (g[i.order_id]??=[]).push(i);
+  return g;
+ },{});
+}
+
+function orderItemsHtml(items){
+ return items?.length
+  ?items.map(i=>`
+   <div class="row" style="font-size:13px">
+    <span>${esc(i.product_name)} × ${esc(i.quantity)}</span>
+    <b>${money(Number(i.price)*Number(i.quantity))}</b>
+   </div>
+  `).join("")
+  :`<small>${t("orderItemsMissing")}</small>`;
+}
+
 async function renderOrders(){
- const box=document.getElementById("ordersContent");if(!currentUser){box.innerHTML=`<div class="empty">${t("loginFirst")}</div>`;return}
+ const box=document.getElementById("ordersContent");
+
+ if(!currentUser){
+  box.innerHTML=`<div class="empty">${t("loginFirst")}</div>`;
+  return;
+ }
+
  box.innerHTML='<div class="empty">...</div>';
- const {data,error}=await db.from("orders").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false});
- if(error){box.innerHTML=`<div class="empty">${t("loadError")}: ${esc(error.message)}</div>`;return}
+
+ const {data,error}=await db.from("orders")
+  .select("*")
+  .eq("user_id",currentUser.id)
+  .order("created_at",{ascending:false});
+
+ if(error){
+  box.innerHTML=`<div class="empty">${t("loadError")}: ${esc(error.message)}</div>`;
+  return;
+ }
+
  const grouped=await getOrderItems((data||[]).map(o=>o.id));
- box.innerHTML=data?.length?data.map(o=>`<div class="panel"><div class="row"><b>${t("orderNumber")}${esc(o.id)}</b><span class="status">${t(statusKeys[o.status])||esc(o.status||"")}</span></div><p>${t("total")}: <b class="price">${money(o.total)}</b></p><p><small>${formatDate(o.created_at)}</small></p>${orderItemsHtml(grouped[o.id])}<p><small>${t("address")}: ${esc(o.address||"—")} · ${t("phone")}: ${esc(o.phone||"—")}</small></p></div>`).join(""):`<div class="empty">${t("noOrders")}</div>`;
+
+ box.innerHTML=data?.length?data.map(o=>`
+  <div class="panel">
+   <div class="row">
+    <b>${t("orderNumber")}${esc(o.id)}</b>
+    <span class="status">${t(statusKeys[o.status])||esc(o.status||"")}</span>
+   </div>
+   <p>${t("total")}: <b class="price">${money(o.total)}</b></p>
+   <p><small>${formatDate(o.created_at)}</small></p>
+   ${orderItemsHtml(grouped[o.id])}
+   <p><small>${t("address")}: ${esc(o.address||"—")} · ${t("phone")}: ${esc(o.phone||"—")}</small></p>
+  </div>
+ `).join(""):`<div class="empty">${t("noOrders")}</div>`;
 }
 
 /* ADMIN */
-function renderAdminCategories(){const s=document.getElementById("newCategory");if(s)s.innerHTML=categories.map(c=>`<option value="${esc(c.name)}">${esc(c.name)}</option>`).join("")||`<option value="">${t("noCategories")}</option>`}
+function renderAdminCategories(){
+ const s=document.getElementById("newCategory");
+ if(!s)return;
+
+ s.innerHTML=categories.map(c=>
+  `<option value="${esc(c.id)}">${esc(c.name)}</option>`
+ ).join("")||`<option value="">${t("noCategories")}</option>`;
+}
+
 async function renderAdmin(){
- const box=document.getElementById("adminProducts");if(!isAdmin){box.innerHTML=`<div class="empty">${t("accessDenied")}</div>`;document.getElementById("adminOrdersList").innerHTML="";return}
- const {data,error}=await db.from("products").select("*").order("created_at",{ascending:false});
- if(error){box.innerHTML=`<div class="empty">${esc(error.message)}</div>`;return}
- box.innerHTML=data?.length?data.map(p=>`<div class="item-row">${p.image_url?`<img src="${esc(p.image_url)}" alt="">`:""}<div class="grow"><b>${esc(p.name)}</b><p class="price">${money(p.price)}</p><small>${esc(p.category||"")}</small></div><button class="btn danger" onclick="deleteProduct('${esc(p.id)}')">${t("delete")}</button></div>`).join(""):`<div class="empty">${t("noProductsYet")}</div>`;
+ const box=document.getElementById("adminProducts");
+
+ if(!isAdmin){
+  box.innerHTML=`<div class="empty">${t("accessDenied")}</div>`;
+  document.getElementById("adminOrdersList").innerHTML="";
+  return;
+ }
+
+ const {data,error}=await db.from("products")
+  .select("*")
+  .order("created_at",{ascending:false});
+
+ if(error){
+  box.innerHTML=`<div class="empty">${esc(error.message)}</div>`;
+  return;
+ }
+
+ box.innerHTML=data?.length?data.map(p=>{
+  const img=productImage(p);
+
+  return `
+   <div class="item-row">
+    ${img?`<img src="${esc(img)}" alt="${esc(p.name)}">`:"<div>🎁</div>"}
+    <div class="grow">
+     <b>${esc(p.name)}</b>
+     <p class="price">${money(p.price)}</p>
+     <small>${esc(productCategoryName(p))}</small>
+     <small>Остаток: ${Number(p.stock||0)}</small>
+    </div>
+    <button class="btn danger" onclick="deleteProduct('${esc(p.id)}')">${t("delete")}</button>
+   </div>`;
+ }).join(""):`<div class="empty">${t("noProductsYet")}</div>`;
+
  await renderAdminOrders();
 }
+
 async function renderAdminOrders(){
- const box=document.getElementById("adminOrdersList");if(!box||!isAdmin)return;
- const request=++adminRequest;box.innerHTML='<div class="empty">...</div>';
+ const box=document.getElementById("adminOrdersList");
+ if(!box||!isAdmin)return;
+
+ const request=++adminRequest;
+ box.innerHTML='<div class="empty">...</div>';
+
  let q=db.from("orders").select("*").order("created_at",{ascending:false});
- const from=document.getElementById("adminDateFrom")?.value,to=document.getElementById("adminDateTo")?.value,status=document.getElementById("adminOrderStatus")?.value,term=(document.getElementById("adminOrderSearch")?.value||"").trim().toLowerCase();
- if(from)q=q.gte("created_at",from+"T00:00:00");if(to)q=q.lt("created_at",new Date(new Date(to+"T00:00:00").getTime()+86400000).toISOString());if(status)q=q.eq("status",status);
- const {data,error}=await q;if(request!==adminRequest)return;
- if(error){box.innerHTML=`<div class="empty">${esc(error.message)}</div>`;return}
- const grouped=await getOrderItems((data||[]).map(o=>o.id));if(request!==adminRequest)return;
- const filtered=(data||[]).filter(o=>{const its=grouped[o.id]||[];const s=[o.id,o.customer_name,o.phone,o.address,o.user_id,...its.map(i=>i.product_name)].join(" ").toLowerCase();return !term||s.includes(term)});
- const revenue=filtered.filter(o=>o.status!=="cancelled").reduce((sum,o)=>sum+Number(o.total||0),0);
- document.getElementById("adminOrderStats").textContent=`${t("ordersCount")}: ${filtered.length} · ${t("orderSum")}: ${money(revenue)}`;
- box.innerHTML=filtered.length?filtered.map(o=>`<div class="panel"><div class="row"><b>${t("orderNumber")}${esc(o.id)}</b><span class="status">${t(statusKeys[o.status])||esc(o.status||"")}</span></div>
- <p><b>${esc(o.customer_name||t("buyer"))}</b> · ${esc(o.phone||t("phoneMissing"))}</p><p><small>Покупатель ID: ${esc(o.user_id||"—")}</small></p><p><small>${t("date")}: ${formatDate(o.created_at)}</small></p>
- ${orderItemsHtml(grouped[o.id])}<p>${t("address")}: ${esc(o.address||"—")}</p><p>${t("comment")}: ${esc(o.comment||"—")}</p><p class="price">${t("total")}: ${money(o.total)}</p>
- <label class="field"><span>${t("orderStatus")}</span><select onchange="changeOrderStatus('${esc(o.id)}',this.value)">${Object.keys(statusKeys).map(k=>`<option value="${k}" ${o.status===k?"selected":""}>${t(k)}</option>`).join("")}</select></label></div>`).join(""):`<div class="empty">${t("noOrdersFound")}</div>`;
+
+ const from=document.getElementById("adminDateFrom")?.value;
+ const to=document.getElementById("adminDateTo")?.value;
+ const status=document.getElementById("adminOrderStatus")?.value;
+ const term=(document.getElementById("adminOrderSearch")?.value||"").trim().toLowerCase();
+
+ if(from)q=q.gte("created_at",from+"T00:00:00");
+ if(to){
+  const nextDay=new Date(to+"T00:00:00");
+  nextDay.setDate(nextDay.getDate()+1);
+  q=q.lt("created_at",nextDay.toISOString());
+ }
+ if(status)q=q.eq("status",status);
+
+ const {data,error}=await q;
+ if(request!==adminRequest)return;
+
+ if(error){
+  box.innerHTML=`<div class="empty">${esc(error.message)}</div>`;
+  return;
+ }
+
+ const grouped=await getOrderItems((data||[]).map(o=>o.id));
+ if(request!==adminRequest)return;
+
+ const filtered=(data||[]).filter(o=>{
+  const its=grouped[o.id]||[];
+  const s=[
+   o.id,o.customer_name,o.phone,o.address,o.user_id,
+   ...its.map(i=>i.product_name)
+  ].join(" ").toLowerCase();
+
+  return !term||s.includes(term);
+ });
+
+ const revenue=filtered
+  .filter(o=>o.status!=="cancelled")
+  .reduce((sum,o)=>sum+Number(o.total||0),0);
+
+ document.getElementById("adminOrderStats").textContent=
+  `${t("ordersCount")}: ${filtered.length} · ${t("orderSum")}: ${money(revenue)}`;
+
+ box.innerHTML=filtered.length?filtered.map(o=>`
+  <div class="panel">
+   <div class="row">
+    <b>${t("orderNumber")}${esc(o.id)}</b>
+    <span class="status">${t(statusKeys[o.status])||esc(o.status||"")}</span>
+   </div>
+   <p><b>${esc(o.customer_name||t("buyer"))}</b> · ${esc(o.phone||t("phoneMissing"))}</p>
+   <p><small>Покупатель ID: ${esc(o.user_id||"—")}</small></p>
+   <p><small>${t("date")}: ${formatDate(o.created_at)}</small></p>
+   ${orderItemsHtml(grouped[o.id])}
+   <p>${t("address")}: ${esc(o.address||"—")}</p>
+   <p>${t("comment")}: ${esc(o.comment||"—")}</p>
+   <p class="price">${t("total")}: ${money(o.total)}</p>
+   <label class="field">
+    <span>${t("orderStatus")}</span>
+    <select onchange="changeOrderStatus('${esc(o.id)}',this.value)">
+     ${Object.keys(statusKeys).map(k=>`
+      <option value="${k}" ${o.status===k?"selected":""}>${t(k)}</option>
+     `).join("")}
+    </select>
+   </label>
+  </div>
+ `).join(""):`<div class="empty">${t("noOrdersFound")}</div>`;
 }
-function clearOrderFilters(){["adminOrderSearch","adminDateFrom","adminDateTo","adminOrderStatus"].forEach(id=>{const e=document.getElementById(id);if(e)e.value=""});renderAdminOrders()}
+
+function clearOrderFilters(){
+ ["adminOrderSearch","adminDateFrom","adminDateTo","adminOrderStatus"].forEach(id=>{
+  const e=document.getElementById(id);
+  if(e)e.value="";
+ });
+ renderAdminOrders();
+}
+
 async function changeOrderStatus(id,status){
- if(!isAdmin)return;const {error}=await db.from("orders").update({status}).eq("id",id);
- if(error){alert(error.message);return}await renderAdminOrders();
+ if(!isAdmin)return;
+
+ const {error}=await db.from("orders")
+  .update({status})
+  .eq("id",id);
+
+ if(error){
+  alert(error.message);
+  return;
+ }
+
+ await renderAdminOrders();
 }
+
+/* Добавление товара по фактической структуре таблицы products. */
 async function addProduct(){
- if(!isAdmin){alert(t("accessDenied"));return}
- const name=document.getElementById("newName").value.trim(),category=document.getElementById("newCategory").value,price=Number(document.getElementById("newPrice").value),image_url=document.getElementById("newImage").value.trim(),description=document.getElementById("newDescription").value.trim(),msg=document.getElementById("adminMessage");
- if(!name||!category||!Number.isFinite(price)||price<=0){msg.textContent=t("emptyName");return}
- if(image_url&&!/^https?:\/\//i.test(image_url)){msg.textContent="Фото должно начинаться с https:// или http://";return}
+ if(!isAdmin){
+  alert(t("accessDenied"));
+  return;
+ }
+
+ const name=document.getElementById("newName").value.trim();
+ const category_id=document.getElementById("newCategory").value;
+ const price=Number(document.getElementById("newPrice").value);
+ const image_url=document.getElementById("newImage").value.trim();
+ const description=document.getElementById("newDescription").value.trim();
+ const msg=document.getElementById("adminMessage");
+
+ if(!name||!category_id||!Number.isFinite(price)||price<=0){
+  msg.textContent=t("emptyName");
+  return;
+ }
+
+ if(image_url&&!/^https?:\/\//i.test(image_url)){
+  msg.textContent="Фото должно начинаться с https:// или http://";
+  return;
+ }
+
  msg.textContent=t("saveProduct");
- const {error}=await db.from("products").insert([{name,category,price,image_url:image_url||null,description,is_active:true}]);
- if(error){msg.textContent=error.message;return}
- msg.textContent=t("productAdded");["newName","newPrice","newImage","newDescription"].forEach(id=>document.getElementById(id).value="");
- await loadStore();await renderAdmin();
+
+ const productData={
+  name,
+  category_id,
+  price,
+  images:image_url?[image_url]:[],
+  description,
+  is_active:true,
+  is_featured:false,
+  is_new:true
+ };
+
+ const {error}=await db.from("products").insert([productData]);
+
+ if(error){
+  console.error("Add product:",error);
+  msg.textContent=error.message;
+  return;
+ }
+
+ msg.textContent=t("productAdded");
+
+ ["newName","newPrice","newImage","newDescription"].forEach(id=>{
+  document.getElementById(id).value="";
+ });
+
+ await loadStore();
+ await renderAdmin();
 }
+
 async function deleteProduct(id){
  if(!isAdmin||!confirm(t("deleteConfirm")))return;
- const {error}=await db.from("products").delete().eq("id",id);if(error){alert(error.message);return}
- await loadStore();await renderAdmin();
+
+ const {error}=await db.from("products").delete().eq("id",id);
+
+ if(error){
+  alert(error.message);
+  return;
+ }
+
+ await loadStore();
+ await renderAdmin();
 }
 
 /* ROUTER */
 async function route(){
  const path=currentRoute();
- if(path==="/"){showPage("home")}
- else if(path==="/catalog"){showPage("catalog")}
- else if(path.startsWith("/product/")){showPage("product");renderProduct(decodeURIComponent(path.split("/")[2]||""))}
- else if(path==="/cart"){showPage("cart");renderCart()}
- else if(path==="/favorites"){showPage("favorites");renderFavorites()}
- else if(path==="/login"){showPage("login")}
- else if(path==="/profile"){showPage("profile");renderProfile()}
- else if(path==="/orders"){showPage("orders");renderOrders()}
- else if(path==="/admin"){showPage("admin");renderAdmin()}
- else{go("/");return}
- document.querySelectorAll(".bottom-nav button").forEach(b=>b.classList.toggle("active",b.dataset.route===path||(path.startsWith("/product/")&&b.dataset.route==="/catalog")));
+
+ if(path==="/"){
+  showPage("home");
+ }else if(path==="/catalog"){
+  showPage("catalog");
+ }else if(path.startsWith("/product/")){
+  showPage("product");
+  renderProduct(decodeURIComponent(path.split("/")[2]||""));
+ }else if(path==="/cart"){
+  showPage("cart");
+  renderCart();
+ }else if(path==="/favorites"){
+  showPage("favorites");
+  renderFavorites();
+ }else if(path==="/login"){
+  showPage("login");
+ }else if(path==="/profile"){
+  showPage("profile");
+  renderProfile();
+ }else if(path==="/orders"){
+  showPage("orders");
+  renderOrders();
+ }else if(path==="/admin"){
+  showPage("admin");
+  renderAdmin();
+ }else{
+  go("/");
+  return;
+ }
+
+ document.querySelectorAll(".bottom-nav button").forEach(b=>{
+  b.classList.toggle(
+   "active",
+   b.dataset.route===path||
+   (path.startsWith("/product/")&&b.dataset.route==="/catalog")
+  );
+ });
 }
+
 function renderEverything(){
- updateHeader();renderCategories();renderProducts();renderFavorites();renderAdminCategories();applyTranslations();
- const p=currentRoute();if(p==="/cart")renderCart();if(p==="/profile")renderProfile();if(p==="/orders")renderOrders();if(p==="/admin")renderAdmin();if(p.startsWith("/product/"))renderProduct(decodeURIComponent(p.split("/")[2]||""));
+ updateHeader();
+ renderCategories();
+ renderProducts();
+ renderFavorites();
+ renderAdminCategories();
+ applyTranslations();
+
+ const p=currentRoute();
+ if(p==="/cart")renderCart();
+ if(p==="/profile")renderProfile();
+ if(p==="/orders")renderOrders();
+ if(p==="/admin")renderAdmin();
+ if(p.startsWith("/product/")){
+  renderProduct(decodeURIComponent(p.split("/")[2]||""));
+ }
 }
+
 window.addEventListener("hashchange",route);
 
-/* Auth listener: не выполняем долгие запросы внутри callback Supabase */
+/* Auth listener */
 db.auth.onAuthStateChange((event,session)=>{
- currentUser=session?.user||null;updateHeader();
+ currentUser=session?.user||null;
+ updateHeader();
+
  setTimeout(async()=>{
   await checkAdmin();
+
   if(currentRoute()==="/profile")renderProfile();
   if(currentRoute()==="/admin")renderAdmin();
-  if(event==="SIGNED_IN"&&currentRoute()==="/login")go("/profile");
+
+  if(event==="SIGNED_IN"&&currentRoute()==="/login"){
+   go("/profile");
+  }
  },0);
 });
 
 async function init(){
- setTheme(theme);document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));applyTranslations();
- const {data,error}=await db.auth.getSession();if(error)console.error("Session:",error);
- currentUser=data.session?.user||null;await checkAdmin();updateHeader();updateCounts();
- await loadStore();route();applyTranslations();
+ setTheme(theme);
+
+ document.querySelectorAll("[data-lang]").forEach(b=>{
+  b.classList.toggle("active",b.dataset.lang===lang);
+ });
+
+ applyTranslations();
+
+ const {data,error}=await db.auth.getSession();
+ if(error)console.error("Session:",error);
+
+ currentUser=data.session?.user||null;
+ await checkAdmin();
+ updateHeader();
+ updateCounts();
+
+ await loadStore();
+ route();
+ applyTranslations();
 }
+
 init();
 </script>
 </body>
