@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -148,9 +147,46 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold)}
 .item-row button{flex:0 0 auto}
 .notice{color:var(--gold);font-size:13px;line-height:1.5}
 .status{display:inline-block;padding:5px 9px;border-radius:8px;background:#214b3c;color:#f0d88e;font-size:12px}
+
+/* Кнопки WhatsApp и Instagram */
+.social-actions{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:12px;
+ flex-wrap:wrap;
+ margin:20px auto 15px;
+}
+.social-btn{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:9px;
+ padding:13px 20px;
+ border-radius:14px;
+ font-weight:800;
+ font-size:14px;
+ color:#fff;
+ border:1px solid #ffffff25;
+ transition:.2s;
+}
+.social-btn:hover{
+ transform:translateY(-3px);
+ box-shadow:0 8px 20px #0003;
+}
+.social-btn.whatsapp{
+ background:linear-gradient(135deg,#168c55,#20b968);
+}
+.social-btn.instagram{
+ background:linear-gradient(120deg,#833ab4,#fd1d1d,#fcb045);
+}
+.social-btn span{font-size:19px}
+
 .bottom-nav{display:none}
 footer{text-align:center;color:var(--muted);border-top:1px solid var(--line);padding:25px;background:var(--panel)}
+
 @media(max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
 @media(max-width:650px){
  .top{padding:9px 10px;align-items:flex-start}
  .logo{font-size:16px;padding-top:8px}
@@ -169,6 +205,8 @@ footer{text-align:center;color:var(--muted);border-top:1px solid var(--line);pad
  .price{font-size:17px}
  .detail-layout{grid-template-columns:1fr}
  .detail-image{min-height:210px}
+ .social-actions{flex-direction:column;padding:0 15px}
+ .social-btn{width:100%;max-width:300px}
  .bottom-nav{
   position:fixed;bottom:0;left:0;right:0;z-index:60;display:flex;
   justify-content:space-around;background:var(--header);border-top:1px solid var(--line);
@@ -202,7 +240,7 @@ footer{text-align:center;color:var(--muted);border-top:1px solid var(--line);pad
      <button type="button" data-lang="ky" onclick="setLanguage('ky')">KG</button>
      <button type="button" data-lang="en" onclick="setLanguage('en')">EN</button>
     </div>
-    <button class="theme-switch" id="themeButton" type="button" onclick="toggleTheme" aria-label="Сменить тему">🌙</button>
+    <button class="theme-switch" id="themeButton" type="button" onclick="toggleTheme()" aria-label="Сменить тему">🌙</button>
    </div>
    <button class="btn" onclick="go('/favorites')" aria-label="Favorites">♡ <span id="favCount">0</span></button>
    <button class="btn" onclick="go('/cart')" aria-label="Cart">🛒 <span id="cartCount">0</span></button>
@@ -371,6 +409,29 @@ footer{text-align:center;color:var(--muted);border-top:1px solid var(--line);pad
  <div class="logo">DORDOI <span>SHOP</span> ❄</div>
  <p data-i18n="slogan">Покупай на Дордое. Продавай выгодно.</p>
  <p data-i18n="delivery">Доставка по всему Кыргызстану</p>
+
+ <div class="social-actions">
+  <a
+   class="social-btn whatsapp"
+   href="https://wa.me/996550767735"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Написать в WhatsApp"
+  >
+   <span>💬</span> WhatsApp
+  </a>
+
+  <a
+   class="social-btn instagram"
+   href="https://www.instagram.com/dordoi__shopp?knvt=MXFmanIxMGhsN21wbg=="
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Открыть Instagram"
+  >
+   <span>◎</span> Instagram
+  </a>
+ </div>
+
  <small>© 2026 DORDOI SHOP</small>
 </footer>
 
